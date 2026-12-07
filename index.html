@@ -83,6 +83,17 @@
         html, body {
             overflow-x: clip;
         }
+        /* Responsive Full-Viewport Frame Across Mobile, Tablet & Large Screens */
+        .site-shell {
+            width: 100%;
+            min-height: 100vh;
+            border: 2px solid #e2e8f0;
+        }
+        @media (min-width: 1024px) {
+            .site-shell {
+                border-width: 3px;
+            }
+        }
         .sticky-bottom-nav {
             position: fixed !important;
             bottom: 0 !important;
@@ -144,10 +155,11 @@
     </style>
 </head>
 <body class="bg-alabaster text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-navy-900">
+    <div class="site-shell bg-alabaster flex flex-col">
 
     <!-- Sticky Main Header (App Bar) -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div class="w-full max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-14">
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <!-- Brand Logo -->
                 <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 group">
@@ -162,7 +174,7 @@
 
                 <!-- Desktop Navigation (7 Main Pages) -->
                 <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
-                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-navy-900 bg-slate-100 transition">Home</button>
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-bold text-gold-400 bg-navy-900 shadow-sm transition">Home</button>
                     <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">About Us</button>
                     <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Our Services</button>
                     <button onclick="navigateTo('approach')" data-nav="approach" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Our Approach</button>
@@ -256,8 +268,8 @@
     </header>
 
     <!-- Live Announcement Bar (Directly Below App Bar, 2 at a Time + Expand All) -->
-    <div id="announcement-bar" class="relative bg-navy-950 text-white text-[11px] sm:text-xs py-2.5 px-3 sm:px-4 border-b border-navy-800 z-30">
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+    <div id="announcement-bar" class="relative bg-navy-950 text-white text-[11px] sm:text-xs py-2.5 px-3 sm:px-6 lg:px-10 xl:px-14 border-b border-navy-800 z-30">
+        <div class="w-full max-w-[1680px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2">
             <!-- 2 Visible Announcements Container -->
             <div id="announcement-pair-list" class="announcement-slide flex-1 grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3 min-w-0">
                 <!-- Rendered dynamically (2 announcements at a time with individual CTAs) -->
@@ -283,7 +295,7 @@
         </div>
 
         <!-- Expanded All Notifications Drawer -->
-        <div id="all-announcements-panel" class="hidden max-w-7xl mx-auto mt-2.5 pt-2.5 border-t border-navy-800">
+        <div id="all-announcements-panel" class="hidden w-full max-w-[1680px] mx-auto mt-2.5 pt-2.5 border-t border-navy-800">
             <div class="flex items-center justify-between mb-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400">All Active Notifications & Announcements</span>
                 <button type="button" onclick="toggleAllAnnouncements(false)" class="text-[10px] text-slate-400 hover:text-white underline">Close</button>
@@ -307,7 +319,7 @@
                     <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-blue-400 blur-3xl"></div>
                 </div>
 
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-16 sm:py-24 lg:py-28 relative z-10">
                     <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                         <div class="lg:col-span-7 space-y-5 sm:space-y-6">
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-400 text-[11px] sm:text-xs font-semibold tracking-wide">
@@ -388,7 +400,7 @@
 
             <!-- Credibility & Impact Metrics Bar -->
             <div class="bg-white border-b border-slate-200">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-10">
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-8 text-center">
                         <div class="p-3.5 sm:p-4 rounded-2xl bg-alabaster border border-slate-100">
                             <p class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900">10–15+</p>
@@ -415,7 +427,7 @@
             </div>
 
             <!-- The 6 Core Pillars Overview -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-12 sm:py-20">
                 <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
                     <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-600">What We Do</span>
                     <h2 class="font-display font-extrabold text-xl sm:text-4xl text-navy-900 mt-1.5 sm:mt-2">Six Integrated Pillars of Educational Excellence</h2>
@@ -517,7 +529,7 @@
 
             <!-- Dynamic Testimonials & Gallery Preview Strip -->
             <div class="bg-white border-t border-slate-200 py-16">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Voices of Trust</span>
@@ -537,7 +549,7 @@
 
             <!-- Interactive Campus & Training Photo Gallery Showcase on Home -->
             <div class="bg-alabaster border-t border-slate-200 py-14 sm:py-16 overflow-hidden">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
                     <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Moments of Transformation</span>
@@ -565,7 +577,7 @@
         <!-- ==================== 2. ABOUT US VIEW ==================== -->
         <section id="view-about" class="page-view hidden">
             <div class="bg-navy-900 text-white py-10 sm:py-20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
                     <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">About Maxmend Finishing Hub</span>
                     <h1 class="font-display font-extrabold text-2xl sm:text-5xl mt-2 max-w-3xl leading-tight">Grounded in 10–15+ Years of Real Educational Leadership</h1>
                     <p class="text-slate-300 mt-3 sm:mt-4 max-w-2xl text-xs sm:text-base leading-relaxed">
@@ -574,7 +586,7 @@
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-16 space-y-16">
                 <div class="grid lg:grid-cols-2 gap-10 items-center">
                     <div class="space-y-5">
                         <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Our Philosophy & Pedigree</span>
@@ -618,14 +630,14 @@
         <!-- ==================== 3. OUR SERVICES VIEW ==================== -->
         <section id="view-services" class="page-view hidden">
             <div class="bg-navy-900 text-white py-10 sm:py-20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
                     <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Institutional Solutions</span>
                     <h1 class="font-display font-extrabold text-2xl sm:text-5xl mt-2 max-w-3xl leading-tight">Comprehensive School Management & Consultancy Services</h1>
                     <p class="text-slate-300 mt-3 sm:mt-4 max-w-2xl text-xs sm:text-base">Tailored operational, administrative, and academic interventions designed for school owners, trusts, and principals.</p>
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-5 sm:space-y-8">
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-10 sm:py-16 space-y-5 sm:space-y-8">
                 <!-- Service 1 -->
                 <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-sm grid lg:grid-cols-12 gap-5 sm:gap-6 items-center">
                     <div class="lg:col-span-8 space-y-2.5 sm:space-y-3">
@@ -716,14 +728,14 @@
         <!-- ==================== 4. OUR APPROACH VIEW ==================== -->
         <section id="view-approach" class="page-view hidden">
             <div class="bg-navy-900 text-white py-10 sm:py-20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
                     <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Execution Methodology</span>
                     <h1 class="font-display font-extrabold text-2xl sm:text-5xl mt-2 max-w-3xl leading-tight">Our 4-Stage Institutional Transformation Framework</h1>
                     <p class="text-slate-300 mt-3 sm:mt-4 max-w-2xl text-xs sm:text-base">A disciplined, repeatable methodology that takes schools from operational bottlenecks to self-sustaining excellence.</p>
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-16">
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm relative">
                         <span class="font-display font-extrabold text-4xl text-gold-500/30">01</span>
@@ -752,14 +764,14 @@
         <!-- ==================== 5. WHY MAXMEND VIEW ==================== -->
         <section id="view-why-maxmend" class="page-view hidden">
             <div class="bg-navy-900 text-white py-10 sm:py-20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
                     <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">The Maxmend Advantage</span>
                     <h1 class="font-display font-extrabold text-2xl sm:text-5xl mt-2 max-w-3xl leading-tight">Why Leading Trusts & Directors Choose Maxmend</h1>
                     <p class="text-slate-300 mt-3 sm:mt-4 max-w-2xl text-xs sm:text-base">We replace passive advisory with accountable, on-campus operational partnership.</p>
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-16 space-y-16">
                 <!-- Comparison Matrix -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-6 sm:p-8 border-b border-slate-200">
@@ -813,7 +825,7 @@
         <!-- ==================== 6. OUR INSTITUTE VIEW (PUTHANATHANI) ==================== -->
         <section id="view-institute" class="page-view hidden">
             <div class="bg-navy-900 text-white py-10 sm:py-20 relative overflow-hidden">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 relative z-10">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] sm:text-xs font-bold mb-3 sm:mb-4">
                         <i class="fa-solid fa-location-dot"></i> Puthanathani, Malappuram, Kerala
                     </div>
@@ -832,7 +844,7 @@
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-14">
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-16 space-y-14">
                 <!-- Dynamic Diploma Courses Grid -->
                 <div>
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
@@ -878,14 +890,14 @@
         <!-- ==================== 7. CONTACT US VIEW (DUAL ENQUIRY) ==================== -->
         <section id="view-contact" class="page-view hidden">
             <div class="bg-navy-900 text-white py-10 sm:py-20">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
                     <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Connect With Us</span>
                     <h1 class="font-display font-extrabold text-2xl sm:text-5xl mt-2 leading-tight">Dedicated Desks for Institutions & Students</h1>
                     <p class="text-slate-300 mt-2.5 sm:mt-3 max-w-2xl text-xs sm:text-base">Select the appropriate enquiry desk below or connect immediately via WhatsApp.</p>
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-16">
                 <div class="grid lg:grid-cols-12 gap-10">
                     <!-- Left: Segmented Enquiry Forms -->
                     <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -1054,7 +1066,7 @@
         <!-- ==================== 8. UNIFIED PORTAL LOGIN VIEW ==================== -->
         <section id="view-login" class="page-view hidden">
             <div class="bg-navy-900 text-white py-9 sm:py-16">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
                     <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Maxmend Digital Ecosystem</span>
                     <h1 class="font-display font-extrabold text-2xl sm:text-4xl mt-1.5 sm:mt-2">Unified Portal Sign In</h1>
                     <p class="text-slate-300 mt-2 max-w-xl mx-auto text-xs sm:text-base">Select your portal role below to access academic dashboards, school management reports, staff trackers, or system administration.</p>
@@ -1169,7 +1181,7 @@
         <!-- ==================== 9. AUTHENTICATED ROLE PORTAL DASHBOARD ==================== -->
         <section id="view-dashboard" class="page-view hidden">
             <div class="bg-navy-900 text-white py-7 sm:py-12 border-b border-navy-800">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
                     <div>
                         <span id="dash-role-badge" class="px-2.5 py-1 rounded-full bg-gold-500 text-navy-950 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">Admin Workspace</span>
                         <h1 id="dash-welcome-title" class="font-display font-extrabold text-xl sm:text-3xl mt-1.5 sm:mt-2">Welcome, Super Admin</h1>
@@ -1188,7 +1200,7 @@
 
             <!-- Global Institution & Semester/Term Context Filter Bar (Active for Admin & Institution) -->
             <div id="erp-context-bar" class="hidden bg-white border-b border-slate-200 sticky top-20 z-30 shadow-sm">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-3">
                         <div class="flex items-center gap-2">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400"><i class="fa-solid fa-building-columns text-gold-600 mr-1"></i> Institution:</span>
@@ -1216,7 +1228,7 @@
 
             <!-- ERP Module Navigation Tabs (Role-Aware) -->
             <div id="erp-module-nav" class="hidden bg-slate-100 border-b border-slate-200">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                     <button onclick="switchErpTab('overview')" data-erp-tab="overview" class="erp-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">Overview & Leads</button>
                     <button onclick="switchErpTab('institutions')" data-erp-tab="institutions" class="erp-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white transition">Institutions</button>
                     <button onclick="switchErpTab('users')" data-erp-tab="users" class="erp-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-white transition">Users & Roles</button>
@@ -1228,7 +1240,7 @@
             </div>
 
             <!-- Dynamic Role Content Container -->
-            <div id="dashboard-dynamic-body" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <div id="dashboard-dynamic-body" class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-8 space-y-8">
                 <!-- Rendered dynamically based on logged-in user role & selected ERP tab -->
             </div>
         </section>
@@ -1239,7 +1251,7 @@
     <!-- FOOTER                                                                -->
     <!-- ===================================================================== -->
     <footer class="bg-navy-950 text-slate-300 border-t border-navy-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-14">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
@@ -1296,27 +1308,28 @@
             </div>
         </div>
     </footer>
+    </div><!-- End .site-shell -->
 
     <!-- Mobile Sticky Bottom App Navigation Bar (Thumb-Friendly) -->
     <nav aria-label="Mobile Quick Navigation" class="sticky-bottom-nav lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,30,54,0.08)]">
-        <div class="grid grid-cols-5 h-16">
-            <button onclick="navigateTo('home')" data-bottom-nav="home" class="bottom-nav-link flex flex-col items-center justify-center gap-1 text-navy-900 font-bold text-[10px]">
+        <div class="grid grid-cols-5 h-16 px-1.5 py-1 gap-1">
+            <button onclick="navigateTo('home')" data-bottom-nav="home" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl bg-navy-900 text-gold-400 font-bold text-[10px] shadow-sm transition">
                 <i class="fa-solid fa-house text-base"></i>
                 <span>Home</span>
             </button>
-            <button onclick="navigateTo('services')" data-bottom-nav="services" class="bottom-nav-link flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+            <button onclick="navigateTo('services')" data-bottom-nav="services" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
                 <i class="fa-solid fa-briefcase text-base"></i>
                 <span>Services</span>
             </button>
-            <button onclick="navigateTo('institute')" data-bottom-nav="institute" class="bottom-nav-link flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+            <button onclick="navigateTo('institute')" data-bottom-nav="institute" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
                 <i class="fa-solid fa-graduation-cap text-base"></i>
                 <span>Institute</span>
             </button>
-            <button onclick="navigateTo('login', 'student')" data-bottom-nav="login" class="bottom-nav-link flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+            <button onclick="navigateTo('login', 'student')" data-bottom-nav="login" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
                 <i class="fa-solid fa-right-to-bracket text-base"></i>
                 <span>Login</span>
             </button>
-            <button onclick="navigateTo('contact')" data-bottom-nav="contact" class="bottom-nav-link flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]">
+            <button onclick="navigateTo('contact')" data-bottom-nav="contact" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
                 <i class="fa-solid fa-headset text-base"></i>
                 <span>Enquire</span>
             </button>
@@ -1727,8 +1740,24 @@
             document.querySelectorAll('.nav-link').forEach(btn => {
                 const isMatch = btn.getAttribute('data-nav') === viewId;
                 btn.className = isMatch
-                    ? 'nav-link px-3 py-2 rounded-lg text-sm font-semibold text-navy-900 bg-slate-100 transition'
-                    : 'nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition';
+                    ? 'nav-link px-3 py-2 rounded-lg text-sm font-bold text-gold-400 bg-navy-900 shadow-sm transition flex items-center gap-1.5'
+                    : 'nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center gap-1.5';
+            });
+
+            // Mobile drawer nav highlight
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                const isMatch = btn.getAttribute('data-mobile-nav') === viewId;
+                btn.className = isMatch
+                    ? 'mobile-nav-link block w-full text-left px-4 py-3.5 rounded-xl text-sm font-bold text-gold-400 bg-navy-900 shadow-sm transition'
+                    : 'mobile-nav-link block w-full text-left px-4 py-3.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 transition';
+            });
+
+            // Mobile bottom bar highlight
+            document.querySelectorAll('.bottom-nav-link').forEach(btn => {
+                const isMatch = btn.getAttribute('data-bottom-nav') === viewId;
+                btn.className = isMatch
+                    ? 'bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl bg-navy-900 text-gold-400 font-bold text-[10px] shadow-sm transition'
+                    : 'bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition';
             });
 
             // Mobile bottom bar highlight
