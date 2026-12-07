@@ -1251,9 +1251,9 @@
     <!-- FOOTER                                                                -->
     <!-- ===================================================================== -->
     <footer class="bg-navy-950 text-slate-300 border-t border-navy-800">
-        <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-14">
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
-                <div class="space-y-4">
+        <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-10 sm:py-14">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 lg:gap-10">
+                <div class="space-y-3 sm:space-y-4 pb-3 md:pb-0">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-navy-900 border border-gold-500 flex items-center justify-center">
                             <span class="font-display font-extrabold text-lg text-gold-400">M</span>
@@ -1269,9 +1269,13 @@
                     </p>
                 </div>
 
-                <div>
-                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Navigation</h4>
-                    <ul class="space-y-2.5 text-xs">
+                <!-- Accordion Section 1: Navigation -->
+                <div class="border-t border-navy-800/80 md:border-none pt-3 md:pt-0">
+                    <button type="button" onclick="toggleFooterSection('footer-nav')" aria-expanded="false" aria-controls="footer-nav" class="w-full flex items-center justify-between md:cursor-default text-left py-1.5 md:py-0 md:mb-4 group">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider group-hover:text-gold-400 md:group-hover:text-white transition">Navigation</h4>
+                        <i id="icon-footer-nav" class="fa-solid fa-chevron-down text-xs text-gold-400 md:hidden transition-transform duration-200"></i>
+                    </button>
+                    <ul id="footer-nav" class="hidden md:block space-y-2.5 text-xs pt-2 md:pt-0 pb-2 md:pb-0">
                         <li><button onclick="navigateTo('home')" class="hover:text-gold-400 transition">Home</button></li>
                         <li><button onclick="navigateTo('about')" class="hover:text-gold-400 transition">About Us (10–15 Yrs Experience)</button></li>
                         <li><button onclick="navigateTo('services')" class="hover:text-gold-400 transition">Our Services</button></li>
@@ -1281,9 +1285,13 @@
                     </ul>
                 </div>
 
-                <div>
-                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Portal Logins</h4>
-                    <ul class="space-y-2.5 text-xs">
+                <!-- Accordion Section 2: Portal Logins -->
+                <div class="border-t border-navy-800/80 md:border-none pt-3 md:pt-0">
+                    <button type="button" onclick="toggleFooterSection('footer-portals')" aria-expanded="false" aria-controls="footer-portals" class="w-full flex items-center justify-between md:cursor-default text-left py-1.5 md:py-0 md:mb-4 group">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider group-hover:text-gold-400 md:group-hover:text-white transition">Portal Logins</h4>
+                        <i id="icon-footer-portals" class="fa-solid fa-chevron-down text-xs text-gold-400 md:hidden transition-transform duration-200"></i>
+                    </button>
+                    <ul id="footer-portals" class="hidden md:block space-y-2.5 text-xs pt-2 md:pt-0 pb-2 md:pb-0">
                         <li><button onclick="navigateTo('login', 'student')" class="hover:text-gold-400 transition">Student Portal Login</button></li>
                         <li><button onclick="navigateTo('login', 'institution')" class="hover:text-gold-400 transition">Institution Management Login</button></li>
                         <li><button onclick="navigateTo('login', 'staff')" class="hover:text-gold-400 transition">Staff & Faculty Login</button></li>
@@ -1292,17 +1300,23 @@
                     </ul>
                 </div>
 
-                <div>
-                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Get In Touch</h4>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Puthanathani, Malappuram District,<br>
-                        Kerala, India – 676552<br>
-                        Phone: +91 98765 43210<br>
-                        Email: info@maxmendfinishinghub.com
-                    </p>
+                <!-- Accordion Section 3: Get In Touch -->
+                <div class="border-t border-b md:border-none border-navy-800/80 pt-3 pb-3 md:py-0">
+                    <button type="button" onclick="toggleFooterSection('footer-contact')" aria-expanded="false" aria-controls="footer-contact" class="w-full flex items-center justify-between md:cursor-default text-left py-1.5 md:py-0 md:mb-4 group">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider group-hover:text-gold-400 md:group-hover:text-white transition">Get In Touch</h4>
+                        <i id="icon-footer-contact" class="fa-solid fa-chevron-down text-xs text-gold-400 md:hidden transition-transform duration-200"></i>
+                    </button>
+                    <div id="footer-contact" class="hidden md:block pt-2 md:pt-0 pb-1 md:pb-0">
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Puthanathani, Malappuram District,<br>
+                            Kerala, India – 676552<br>
+                            Phone: +91 98765 43210<br>
+                            Email: info@maxmendfinishinghub.com
+                        </p>
+                    </div>
                 </div>
             </div>
-            <div class="border-t border-navy-800 mt-10 pt-6 pb-16 lg:pb-0 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+            <div class="md:border-t md:border-navy-800 mt-6 md:mt-10 pt-2 md:pt-6 pb-16 lg:pb-0 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
                 <p>&copy; 2026 Maxmend Finishing Hub. All rights reserved.</p>
                 <p>Educational Management & Consultancy | Puthanathani, Malappuram</p>
             </div>
@@ -1787,6 +1801,17 @@
             if (icon) {
                 icon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
             }
+        }
+
+        function toggleFooterSection(sectionId) {
+            if (window.innerWidth >= 768) return;
+            const content = document.getElementById(sectionId);
+            const icon = document.getElementById(`icon-${sectionId}`);
+            if (!content) return;
+            const isHidden = content.classList.toggle('hidden');
+            const trigger = content.previousElementSibling;
+            if (trigger) trigger.setAttribute('aria-expanded', String(!isHidden));
+            if (icon) icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
         }
 
         function showToast(msg) {
