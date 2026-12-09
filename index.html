@@ -15,39 +15,66 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS CDN + Safe Config Guard -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: {
-                            950: '#081120',
-                            900: '#0F1E36',
-                            800: '#162B4D',
-                            700: '#1E3A66',
+        if (typeof window.tailwind !== 'undefined') {
+            window.tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            navy: {
+                                950: '#081120',
+                                900: '#0F1E36',
+                                800: '#162B4D',
+                                700: '#1E3A66',
+                            },
+                            gold: {
+                                300: '#E5C98B',
+                                400: '#D4B36A',
+                                500: '#C5A059',
+                                600: '#A8843E',
+                            },
+                            alabaster: '#F8FAFC'
                         },
-                        gold: {
-                            300: '#E5C98B',
-                            400: '#D4B36A',
-                            500: '#C5A059',
-                            600: '#A8843E',
-                        },
-                        alabaster: '#F8FAFC'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                            display: ['Plus Jakarta Sans', 'sans-serif'],
+                        }
                     }
                 }
-            }
+            };
         }
     </script>
     <style>
-        /* Device-Adaptive Root Typography: Scales smoothly from 14px on compact phones up to 16px on desktop */
+        /* Fallback Brand Tokens & Core Layout Safeguards */
+        .bg-navy-950 { background-color: #081120 !important; }
+        .bg-navy-900 { background-color: #0F1E36 !important; }
+        .bg-navy-800 { background-color: #162B4D !important; }
+        .text-navy-950 { color: #081120 !important; }
+        .text-navy-900 { color: #0F1E36 !important; }
+        .border-navy-800 { border-color: #162B4D !important; }
+        .border-navy-700 { border-color: #1E3A66 !important; }
+        .bg-gold-500 { background-color: #C5A059 !important; }
+        .bg-gold-400 { background-color: #D4B36A !important; }
+        .text-gold-600 { color: #A8843E !important; }
+        .text-gold-400 { color: #D4B36A !important; }
+        .text-gold-300 { color: #E5C98B !important; }
+        .border-gold-500 { border-color: #C5A059 !important; }
+        .border-gold-400 { border-color: #D4B36A !important; }
+        .bg-alabaster { background-color: #F8FAFC !important; }
+        footer.bg-navy-950, footer.bg-navy-950 p, footer.bg-navy-950 li, footer.bg-navy-950 button { color: #CBD5E1 !important; }
+        footer.bg-navy-950 h4, footer.bg-navy-950 #footer-brand-name { color: #FFFFFF !important; }
+        footer.bg-navy-950 .text-gold-400, footer.bg-navy-950 button:hover { color: #D4B36A !important; }
+        .hidden { display: none; }
+        @media (min-width: 768px) {
+            .footer-accordion-body { display: block !important; }
+        }
+
+        /* Device-Adaptive Root Typography: Scales smoothly from 13px on compact phones up to 16px on desktop */
         html {
-            font-size: clamp(14px, 0.82rem + 0.35vw, 16px);
+            font-size: clamp(13px, 3.6vw, 16px);
         }
         /* Compact scrollbar utility for horizontal ERP module tabs on mobile */
         .no-scrollbar::-webkit-scrollbar {
@@ -99,6 +126,8 @@
             bottom: 0 !important;
             left: 0 !important;
             right: 0 !important;
+            background-color: #FFFFFF !important;
+            border-top: 2px solid rgba(197, 160, 89, 0.75) !important;
             padding-bottom: env(safe-area-inset-bottom, 0px);
             z-index: 90 !important;
         }
@@ -106,7 +135,15 @@
             position: fixed !important;
             right: 1rem !important;
             bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
+            background-color: #059669 !important;
+            color: #FFFFFF !important;
             z-index: 100 !important;
+        }
+        .sticky-whatsapp-btn:hover {
+            background-color: #10B981 !important;
+        }
+        .emblem-light-gold-bg {
+            background: linear-gradient(135deg, #FDF8EC 0%, #F5E6C4 100%) !important;
         }
         @media (min-width: 1024px) {
             .sticky-whatsapp-btn {
@@ -157,76 +194,73 @@
 <body class="bg-alabaster text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-navy-900">
     <div class="site-shell bg-alabaster flex flex-col">
 
-    <!-- Sticky Main Header (App Bar) -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="w-full max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-14">
-            <div class="flex justify-between items-center h-16 sm:h-20">
-                <!-- Brand Logo -->
-                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 group">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-navy-900 flex items-center justify-center border-2 border-gold-500 shadow-md group-hover:scale-105 transition">
-                        <span class="font-display font-extrabold text-lg sm:text-xl text-gold-400 tracking-tighter">M</span>
+    <!-- Sticky Main Header (App Bar - Solid Opaque Surface, Compact Fit-to-Text Height) -->
+    <header id="main-app-header" class="sticky top-0 z-40 bg-white border-b-2 border-gold-500/70 shadow-md transition-shadow duration-200">
+        <div class="w-full max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-7 xl:px-10">
+            <div class="flex justify-between items-center py-2.5 sm:py-3 gap-2">
+                <!-- Brand Logo (Dynamically loads Emblem ID in wide rectangular badge with light gold background) -->
+                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+                    <div id="header-brand-emblem" class="w-16 h-12 sm:w-20 sm:h-10 rounded-xl emblem-light-gold-bg flex items-center justify-center border-2 border-gold-500 shadow-md overflow-hidden group-hover:scale-105 transition shrink-0">
+                        <span class="font-display font-extrabold text-lg sm:text-xl text-navy-900 tracking-tighter">M</span>
                     </div>
-                    <div>
-                        <span class="font-display font-extrabold text-base sm:text-xl text-navy-900 tracking-tight block leading-none">MAXMEND</span>
-                        <span class="text-[9px] sm:text-[11px] font-semibold tracking-widest text-gold-600 uppercase block mt-0.5">Finishing Hub</span>
+                    <div class="leading-tight">
+                        <span id="header-brand-name" class="font-display font-extrabold text-base sm:text-lg text-navy-900 tracking-tight block leading-none">MAXMEND</span>
+                        <span id="header-brand-tagline" class="text-[9px] sm:text-[10px] font-semibold tracking-widest text-gold-600 uppercase block mt-0.5 leading-none">Finishing Hub</span>
                     </div>
                 </a>
 
-                <!-- Desktop Navigation (7 Main Pages) -->
-                <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
-                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-bold text-gold-400 bg-navy-900 shadow-sm transition">Home</button>
-                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">About Us</button>
-                    <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Our Services</button>
-                    <button onclick="navigateTo('approach')" data-nav="approach" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Our Approach</button>
-                    <button onclick="navigateTo('why-maxmend')" data-nav="why-maxmend" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Why Maxmend</button>
-                    <button onclick="navigateTo('institute')" data-nav="institute" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center gap-1.5">
-                        Our Institute <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                <!-- Desktop Navigation (7 Main Pages - Compact Fit-to-Text Pills) -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-bold text-gold-400 bg-navy-900 shadow-sm transition">Home</button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">About Us</button>
+                    <button onclick="navigateTo('services')" data-nav="services" class="nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Our Services</button>
+                    <button onclick="navigateTo('approach')" data-nav="approach" class="nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Our Approach</button>
+                    <button onclick="navigateTo('why-maxmend')" data-nav="why-maxmend" class="nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Why Maxmend</button>
+                    <button onclick="navigateTo('institute')" data-nav="institute" class="nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center gap-1.5">
+                        Our Institute <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
                     </button>
-                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Contact Us</button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition">Contact Us</button>
                 </nav>
 
-                <!-- Desktop Header CTAs -->
-                <div class="hidden sm:flex items-center gap-2.5">
-                    <button onclick="openProfileModal()" class="px-3 py-2 rounded-xl text-xs font-semibold text-navy-900 border border-slate-300 hover:border-navy-900 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-arrow-down text-gold-600"></i> Profile
+                <!-- App Bar Action Controls (Fit-to-Text Padding Across Mobile, Tablet & Desktop) -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button onclick="openProfileModal()" class="whitespace-nowrap px-2.5 py-1.5 rounded-xl text-xs font-semibold text-navy-900 bg-slate-50 sm:bg-white border border-slate-300 hover:border-navy-900 transition flex items-center gap-1.5" title="Company Profile">
+                        <i class="fa-solid fa-file-arrow-down text-gold-600"></i>
+                        <span class="hidden xs:inline sm:inline">Profile</span>
                     </button>
-                    <!-- Portal Login Dropdown -->
+
+                    <!-- Portal Login Dropdown (Works on Desktop Hover & Mobile/Tablet Tap) -->
                     <div class="relative group">
-                        <button onclick="navigateTo('login', 'student')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-navy-900 bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/50 transition flex items-center gap-1.5">
+                        <button id="mobile-login-trigger" type="button" onclick="toggleMobileLoginDropdown(event)" aria-expanded="false" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold text-navy-900 bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/50 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-right-to-bracket text-gold-600"></i>
-                            <span>Login</span>
+                            <span id="header-login-label">Login</span>
                             <i class="fa-solid fa-chevron-down text-[10px]"></i>
                         </button>
-                        <div class="hidden group-hover:block absolute right-0 top-full pt-2 w-52 z-50">
+                        <div id="mobile-login-dropdown" class="hidden group-hover:block absolute right-0 top-full pt-2 w-52 z-50">
                             <div class="bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 overflow-hidden">
-                                <button onclick="navigateTo('login', 'student')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                                <button onclick="closeMobileLoginDropdown(); navigateTo('login', 'student')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50 flex items-center gap-2.5 transition">
                                     <i class="fa-solid fa-user-graduate text-gold-600 w-4"></i> Student Login
                                 </button>
-                                <button onclick="navigateTo('login', 'institution')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50 flex items-center gap-2.5 transition border-t border-slate-100">
+                                <button onclick="closeMobileLoginDropdown(); navigateTo('login', 'institution')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50 flex items-center gap-2.5 transition border-t border-slate-100">
                                     <i class="fa-solid fa-building-columns text-navy-800 w-4"></i> Institution Login
                                 </button>
-                                <button onclick="navigateTo('login', 'staff')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50 flex items-center gap-2.5 transition border-t border-slate-100">
+                                <button onclick="closeMobileLoginDropdown(); navigateTo('login', 'staff')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-navy-900 hover:bg-slate-50 flex items-center gap-2.5 transition border-t border-slate-100">
                                     <i class="fa-solid fa-id-badge text-emerald-700 w-4"></i> Staff Login
                                 </button>
-                                <button onclick="navigateTo('login', 'admin')" class="w-full text-left px-4 py-2.5 text-xs font-bold text-amber-800 bg-amber-50/70 hover:bg-amber-100/70 flex items-center gap-2.5 transition border-t border-slate-200">
-                                    <i class="fa-solid fa-shield-halved text-amber-600 w-4"></i> Admin Login
-                                </button>
+                                <button onclick="closeMobileLoginDropdown(); navigateTo('login', 'admin')" class="w-full text-left px-4 py-2.5 text-xs font-bold text-amber-800 bg-amber-50/70 hover:bg-amber-100/70 flex items-center gap-2.5 transition border-t border-slate-200">
+                            <div id="login-brand-emblem" class="hidden sm:flex w-20 h-11 rounded-xl emblem-light-gold-bg border border-gold-500 items-center justify-center overflow-hidden shrink-0">
+                                <span class="font-display font-extrabold text-base text-navy-900">M</span>
                             </div>
                         </div>
                     </div>
-                    <button onclick="navigateTo('contact', 'institution')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition">
+
+                    <button onclick="navigateTo('contact', 'institution')" class="hidden md:inline-flex whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white shadow-sm transition">
                         Partner With Us
                     </button>
-                </div>
 
-                <!-- Mobile Quick Actions (Login + Hamburger) -->
-                <div class="flex items-center gap-2 lg:hidden">
-                    <button onclick="navigateTo('login', 'student')" class="sm:hidden px-3 py-2 rounded-xl text-xs font-bold text-navy-900 bg-gold-500/20 border border-gold-500/50 flex items-center gap-1.5 active:scale-95 transition">
-                        <i class="fa-solid fa-right-to-bracket text-gold-600"></i>
-                        <span>Login</span>
-                    </button>
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-navy-900 bg-slate-100 hover:bg-slate-200 active:scale-95 focus:outline-none transition" aria-label="Toggle Menu">
-                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    <!-- Mobile & Tablet Hamburger Menu -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-navy-900 bg-slate-100 hover:bg-slate-200 active:scale-95 focus:outline-none transition" aria-label="Toggle Menu">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
                     </button>
                 </div>
             </div>
@@ -242,6 +276,18 @@
             <button onclick="navigateTo('institute'); toggleMobileMenu()" data-mobile-nav="institute" class="mobile-nav-link block w-full text-left px-4 py-3.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Our Institute (Puthanathani)</button>
             <button onclick="navigateTo('contact'); toggleMobileMenu()" data-mobile-nav="contact" class="mobile-nav-link block w-full text-left px-4 py-3.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50">Contact Us</button>
             
+            <!-- Drawer Quick Actions (Company Profile & Partner CTA) -->
+            <div class="pt-2 grid grid-cols-2 gap-2">
+                <button onclick="openProfileModal(); toggleMobileMenu()" class="py-2.5 px-3 rounded-xl text-xs font-bold text-navy-900 bg-alabaster border border-slate-300 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-file-arrow-down text-gold-600"></i>
+                    <span>Company Profile</span>
+                </button>
+                <button onclick="navigateTo('contact', 'institution'); toggleMobileMenu()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-navy-900 text-gold-400 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>Partner With Us</span>
+                </button>
+            </div>
+
             <!-- Mobile Portal Login Quick Buttons -->
             <div class="pt-3 border-t border-slate-100">
                 <p class="px-2 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Portal Logins</p>
@@ -306,6 +352,30 @@
         </div>
     </div>
 
+    <!-- Navigation History (Back / Forward) & Breadcrumb Path Bar -->
+    <div id="breadcrumb-history-bar" class="bg-white/95 border-b border-slate-200 px-3 sm:px-6 lg:px-10 xl:px-14 py-2 text-xs">
+        <div class="w-full max-w-[1680px] mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <!-- Back & Forward History Controls -->
+                <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" id="history-back-btn" onclick="goHistoryBack()" disabled aria-label="Go Back" title="Back" class="w-7 h-7 rounded-lg border border-slate-200 bg-alabaster text-navy-900 hover:bg-navy-900 hover:text-gold-400 disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                    </button>
+                    <button type="button" id="history-forward-btn" onclick="goHistoryForward()" disabled aria-label="Go Forward" title="Forward" class="w-7 h-7 rounded-lg border border-slate-200 bg-alabaster text-navy-900 hover:bg-navy-900 hover:text-gold-400 disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center transition">
+                        <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    </button>
+                </div>
+
+                <!-- Dynamic Breadcrumb Trail (e.g., Home / Our Services) -->
+                <nav aria-label="Breadcrumb" id="breadcrumb-trail" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium text-slate-600 truncate">
+                    <!-- Populated dynamically via JS -->
+                </nav>
+            </div>
+
+            <span id="history-step-indicator" class="hidden sm:inline-block text-[10px] font-mono text-slate-400 shrink-0">Step 1 / 1</span>
+        </div>
+    </div>
+
     <!-- ===================================================================== -->
     <!-- MAIN CONTENT CONTAINER (Single-Page Multi-View Architecture)          -->
     <!-- ===================================================================== -->
@@ -321,13 +391,13 @@
 
                 <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-16 sm:py-24 lg:py-28 relative z-10">
                     <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+                        <div class="lg:col-span-7 space-y-4 sm:space-y-6">
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-400 text-[11px] sm:text-xs font-semibold tracking-wide">
                                 <i class="fa-solid fa-award"></i>
                                 <span>Educational Management, Systems & Finishing Institute</span>
                             </div>
 
-                            <h1 class="font-display font-extrabold text-[26px] sm:text-4xl lg:text-[50px] leading-[1.18] tracking-tight">
+                            <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[50px] leading-[1.2] tracking-tight">
                                 Beyond Consultancy. <br>
                                 <span class="text-gold-400">Towards Complete Educational Transformation.</span>
                             </h1>
@@ -1065,112 +1135,147 @@
 
         <!-- ==================== 8. UNIFIED PORTAL LOGIN VIEW ==================== -->
         <section id="view-login" class="page-view hidden">
-            <div class="bg-navy-900 text-white py-9 sm:py-16">
-                <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 text-center">
-                    <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Maxmend Digital Ecosystem</span>
-                    <h1 class="font-display font-extrabold text-2xl sm:text-4xl mt-1.5 sm:mt-2">Unified Portal Sign In</h1>
-                    <p class="text-slate-300 mt-2 max-w-xl mx-auto text-xs sm:text-base">Select your portal role below to access academic dashboards, school management reports, staff trackers, or system administration.</p>
-                </div>
-            </div>
+            <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-14 lg:py-16">
+                <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+                    <!-- Left Column on Large Screens: Maxmend Digital Ecosystem Unified Portal Sign In -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl flex flex-col justify-between gap-6 relative overflow-hidden">
+                        <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-gold-500/15 blur-2xl pointer-events-none"></div>
 
-            <div class="max-w-xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
-                    <!-- Interactive Role Selector Tabs inside Login Page -->
-                    <div class="grid grid-cols-4 bg-slate-100 p-1.5 border-b border-slate-200 gap-1">
-                        <button id="login-role-student" onclick="switchLoginRole('student')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-navy-900 text-white shadow transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
-                            <i class="fa-solid fa-user-graduate text-gold-400"></i>
-                            <span>Student</span>
-                        </button>
-                        <button id="login-role-institution" onclick="switchLoginRole('institution')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-navy-900 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
-                            <i class="fa-solid fa-building-columns text-gold-600"></i>
-                            <span>Institution</span>
-                        </button>
-                        <button id="login-role-staff" onclick="switchLoginRole('staff')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-navy-900 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
-                            <i class="fa-solid fa-id-badge text-gold-600"></i>
-                            <span>Staff</span>
-                        </button>
-                        <button id="login-role-admin" onclick="switchLoginRole('admin')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-navy-900 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
-                            <i class="fa-solid fa-shield-halved text-amber-600"></i>
-                            <span>Admin</span>
-                        </button>
+                        <div class="space-y-4 relative z-10">
+                            <div class="flex items-center gap-3">
+                                <div id="login-brand-emblem" class="w-20 h-11 rounded-xl emblem-light-gold-bg border border-gold-500 flex items-center justify-center overflow-hidden shrink-0">
+                                    <span class="font-display font-extrabold text-base text-navy-900">M</span>
+                                </div>
+                                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Maxmend Digital Ecosystem</span>
+                            </div>
+
+                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-tight">
+                                Unified Portal Sign In
+                            </h1>
+
+                            <p class="text-slate-300 text-xs sm:text-sm lg:text-base leading-relaxed">
+                                Select your portal role to access academic dashboards, school management reports, staff trackers, or system administration.
+                            </p>
+                        </div>
+
+                        <!-- Role Highlights & Quick Demo Info inside Left Column -->
+                        <div class="space-y-3 pt-4 border-t border-navy-800 relative z-10 text-xs text-slate-300">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-user-graduate text-gold-400 w-4"></i>
+                                <span><strong class="text-white">Student:</strong> Semester subjects, attendance & exam results</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-building-columns text-gold-400 w-4"></i>
+                                <span><strong class="text-white">Institution:</strong> School operational reports & KPI scorecards</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-id-badge text-gold-400 w-4"></i>
+                                <span><strong class="text-white">Staff & Admin:</strong> Classroom audits, ERP & Website CMS</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Dynamic Login Card Body -->
-                    <div class="p-6 sm:p-8">
-                        <div class="flex items-center gap-4 pb-6 border-b border-slate-100">
-                            <div id="login-icon-box" class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-solid fa-user-graduate"></i>
-                            </div>
-                            <div>
-                                <span id="login-badge" class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Puthanathani Campus Portal</span>
-                                <h2 id="login-title" class="font-display font-bold text-xl text-navy-900">Student Login</h2>
-                                <p id="login-subtitle" class="text-xs text-slate-500 mt-0.5">Access diploma study materials, attendance & exam schedules.</p>
-                            </div>
-                        </div>
-
-                        <!-- One-Click Demo Credentials Helper Banner -->
-                        <div class="mt-5 p-3.5 rounded-xl bg-alabaster border border-slate-200 flex items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">
-                                <span class="font-bold text-navy-900 block">Demo DB Account Ready:</span>
-                                <span id="demo-cred-preview" class="font-mono text-[11px] text-slate-500">MXM-STU-202601 / student123</span>
-                            </div>
-                            <button type="button" onclick="fillDemoCredentials()" class="px-3 py-2 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/40 text-navy-900 font-bold text-xs shrink-0 transition">
-                                Auto-Fill Demo
+                    <!-- Right Column on Large Screens: Role Selector Tabs + Sign-In Form -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden flex flex-col justify-between">
+                        <!-- Interactive Role Selector Tabs on Top -->
+                        <div class="grid grid-cols-4 bg-slate-100 p-1.5 border-b border-slate-200 gap-1">
+                            <button id="login-role-student" onclick="switchLoginRole('student')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-navy-900 text-white shadow transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
+                                <i class="fa-solid fa-user-graduate text-gold-400"></i>
+                                <span>Student</span>
+                            </button>
+                            <button id="login-role-institution" onclick="switchLoginRole('institution')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-navy-900 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
+                                <i class="fa-solid fa-building-columns text-gold-600"></i>
+                                <span>Institution</span>
+                            </button>
+                            <button id="login-role-staff" onclick="switchLoginRole('staff')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-navy-900 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
+                                <i class="fa-solid fa-id-badge text-gold-600"></i>
+                                <span>Staff</span>
+                            </button>
+                            <button id="login-role-admin" onclick="switchLoginRole('admin')" class="py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-navy-900 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-amber-600"></i>
+                                <span>Admin</span>
                             </button>
                         </div>
 
-                        <form id="portal-login-form" onsubmit="handlePortalLogin(event)" class="mt-5 space-y-5">
+                        <!-- Dynamic Login Card Body -->
+                        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                             <div>
-                                <label id="login-id-label" class="block text-xs font-bold text-navy-900 mb-1.5">Student Register ID / Email *</label>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                        <i id="login-id-icon" class="fa-solid fa-id-card"></i>
-                                    </span>
-                                    <input type="text" id="login-username" required placeholder="e.g., MXM-STU-202601" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                                <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
+                                    <div id="login-icon-box" class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl shrink-0 overflow-hidden">
+                                        <i class="fa-solid fa-user-graduate"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <span id="login-badge" class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Puthanathani Campus Portal</span>
+                                        <h2 id="login-title" class="font-display font-bold text-xl text-navy-900">Student Login</h2>
+                                        <p id="login-subtitle" class="text-xs text-slate-500 mt-0.5">Access diploma study materials, attendance & exam schedules.</p>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div>
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <label class="block text-xs font-bold text-navy-900">Password *</label>
-                                    <button type="button" onclick="showToast('Password reset link sent to your registered email/WhatsApp.')" class="text-[11px] font-semibold text-gold-600 hover:underline">Forgot Password?</button>
-                                </div>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                        <i class="fa-solid fa-lock"></i>
-                                    </span>
-                                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
-                                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-900" aria-label="Toggle Password">
-                                        <i id="login-eye-icon" class="fa-solid fa-eye"></i>
+                                <!-- One-Click Demo Credentials Helper Banner -->
+                                <div class="mt-5 p-3.5 rounded-xl bg-alabaster border border-slate-200 flex items-center justify-between gap-3">
+                                    <div class="text-xs text-slate-600">
+                                        <span class="font-bold text-navy-900 block">Demo DB Account Ready:</span>
+                                        <span id="demo-cred-preview" class="font-mono text-[11px] text-slate-500">MXM-STU-202601 / student123</span>
+                                    </div>
+                                    <button type="button" onclick="fillDemoCredentials()" class="px-3 py-2 rounded-lg bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/40 text-navy-900 font-bold text-xs shrink-0 transition">
+                                        Auto-Fill Demo
                                     </button>
                                 </div>
+
+                                <form id="portal-login-form" onsubmit="handlePortalLogin(event)" class="mt-5 space-y-4">
+                                    <div>
+                                        <label id="login-id-label" class="block text-xs font-bold text-navy-900 mb-1.5">Student Register ID / Email *</label>
+                                        <div class="relative">
+                                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                                <i id="login-id-icon" class="fa-solid fa-id-card"></i>
+                                            </span>
+                                            <input type="text" id="login-username" required placeholder="e.g., MXM-STU-202601" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex items-center justify-between mb-1.5">
+                                            <label class="block text-xs font-bold text-navy-900">Password *</label>
+                                            <button type="button" onclick="showToast('Password reset link sent to your registered email/WhatsApp.')" class="text-[11px] font-semibold text-gold-600 hover:underline">Forgot Password?</button>
+                                        </div>
+                                        <div class="relative">
+                                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                                <i class="fa-solid fa-lock"></i>
+                                            </span>
+                                            <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                                            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-900" aria-label="Toggle Password">
+                                                <i id="login-eye-icon" class="fa-solid fa-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-center justify-between text-xs">
+                                        <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer">
+                                            <input type="checkbox" class="rounded border-slate-300 text-navy-900 focus:ring-navy-900">
+                                            <span>Keep me signed in</span>
+                                        </label>
+                                        <span id="login-help-text" class="text-slate-400">New student? Apply via Our Institute</span>
+                                    </div>
+
+                                    <button type="submit" id="login-submit-btn" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                        <span>Sign In to Student Portal</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                </form>
                             </div>
 
-                            <div class="flex items-center justify-between text-xs">
-                                <label class="inline-flex items-center gap-2 text-slate-600 cursor-pointer">
-                                    <input type="checkbox" class="rounded border-slate-300 text-navy-900 focus:ring-navy-900">
-                                    <span>Keep me signed in</span>
-                                </label>
-                                <span id="login-help-text" class="text-slate-400">New student? Apply via Our Institute</span>
-                            </div>
-
-                            <button type="submit" id="login-submit-btn" class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-                                <span>Sign In to Student Portal</span>
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </form>
-
-                        <!-- Quick Role Switcher Footer -->
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                            <span>Switch role:</span>
-                            <div class="flex items-center gap-2.5 font-semibold">
-                                <button type="button" onclick="switchLoginRole('student')" class="text-navy-900 hover:text-gold-600 underline">Student</button>
-                                <span>•</span>
-                                <button type="button" onclick="switchLoginRole('institution')" class="text-navy-900 hover:text-gold-600 underline">Institution</button>
-                                <span>•</span>
-                                <button type="button" onclick="switchLoginRole('staff')" class="text-navy-900 hover:text-gold-600 underline">Staff</button>
-                                <span>•</span>
-                                <button type="button" onclick="switchLoginRole('admin')" class="text-amber-700 hover:text-amber-600 underline">Admin</button>
+                            <!-- Quick Role Switcher Footer -->
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                                <span>Switch role:</span>
+                                <div class="flex items-center gap-2.5 font-semibold">
+                                    <button type="button" onclick="switchLoginRole('student')" class="text-navy-900 hover:text-gold-600 underline">Student</button>
+                                    <span>•</span>
+                                    <button type="button" onclick="switchLoginRole('institution')" class="text-navy-900 hover:text-gold-600 underline">Institution</button>
+                                    <span>•</span>
+                                    <button type="button" onclick="switchLoginRole('staff')" class="text-navy-900 hover:text-gold-600 underline">Staff</button>
+                                    <span>•</span>
+                                    <button type="button" onclick="switchLoginRole('admin')" class="text-amber-700 hover:text-amber-600 underline">Admin</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1199,7 +1304,7 @@
             </div>
 
             <!-- Global Institution & Semester/Term Context Filter Bar (Active for Admin & Institution) -->
-            <div id="erp-context-bar" class="hidden bg-white border-b border-slate-200 sticky top-20 z-30 shadow-sm">
+            <div id="erp-context-bar" class="hidden bg-white border-b border-slate-200 sticky top-14 sm:top-16 z-30 shadow-sm">
                 <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-3">
                         <div class="flex items-center gap-2">
@@ -1255,12 +1360,12 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 lg:gap-10">
                 <div class="space-y-3 sm:space-y-4 pb-3 md:pb-0">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-navy-900 border border-gold-500 flex items-center justify-center">
-                            <span class="font-display font-extrabold text-lg text-gold-400">M</span>
+                        <div id="footer-brand-emblem" class="w-20 h-11 rounded-xl emblem-light-gold-bg border border-gold-500 flex items-center justify-center overflow-hidden shrink-0">
+                            <span class="font-display font-extrabold text-lg text-navy-900">M</span>
                         </div>
                         <div>
-                            <span class="font-display font-bold text-white block leading-none">MAXMEND</span>
-                            <span class="text-[10px] tracking-widest text-gold-400 uppercase">Finishing Hub</span>
+                            <span id="footer-brand-name" class="font-display font-bold text-white block leading-none">MAXMEND</span>
+                            <span id="footer-brand-tagline" class="text-[10px] tracking-widest text-gold-400 uppercase">Finishing Hub</span>
                         </div>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
@@ -1269,50 +1374,53 @@
                     </p>
                 </div>
 
-                <!-- Accordion Section 1: Navigation -->
+                <!-- Accordion Section 1: Navigation (Open on Tablet/Desktop, Collapsed with Down Arrow + Horizontal Pills on Mobile) -->
                 <div class="border-t border-navy-800/80 md:border-none pt-3 md:pt-0">
                     <button type="button" onclick="toggleFooterSection('footer-nav')" aria-expanded="false" aria-controls="footer-nav" class="w-full flex items-center justify-between md:cursor-default text-left py-1.5 md:py-0 md:mb-4 group">
                         <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider group-hover:text-gold-400 md:group-hover:text-white transition">Navigation</h4>
                         <i id="icon-footer-nav" class="fa-solid fa-chevron-down text-xs text-gold-400 md:hidden transition-transform duration-200"></i>
                     </button>
-                    <ul id="footer-nav" class="hidden md:block space-y-2.5 text-xs pt-2 md:pt-0 pb-2 md:pb-0">
-                        <li><button onclick="navigateTo('home')" class="hover:text-gold-400 transition">Home</button></li>
-                        <li><button onclick="navigateTo('about')" class="hover:text-gold-400 transition">About Us (10–15 Yrs Experience)</button></li>
-                        <li><button onclick="navigateTo('services')" class="hover:text-gold-400 transition">Our Services</button></li>
-                        <li><button onclick="navigateTo('approach')" class="hover:text-gold-400 transition">Our Approach</button></li>
-                        <li><button onclick="navigateTo('why-maxmend')" class="hover:text-gold-400 transition">Why Maxmend</button></li>
-                        <li><button onclick="navigateTo('institute')" class="hover:text-gold-400 transition">Our Institute (Puthanathani)</button></li>
+                    <ul id="footer-nav" class="footer-accordion-body hidden md:block pt-2.5 md:pt-0 pb-2 md:pb-0 text-xs">
+                        <div class="flex flex-row flex-wrap md:flex-col gap-2 md:gap-2.5">
+                            <li><button onclick="navigateTo('home')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Home</button></li>
+                            <li><button onclick="navigateTo('about')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">About Us</button></li>
+                            <li><button onclick="navigateTo('services')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Our Services</button></li>
+                            <li><button onclick="navigateTo('approach')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Our Approach</button></li>
+                            <li><button onclick="navigateTo('why-maxmend')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Why Maxmend</button></li>
+                            <li><button onclick="navigateTo('institute')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Our Institute</button></li>
+                        </div>
                     </ul>
                 </div>
 
-                <!-- Accordion Section 2: Portal Logins -->
+                <!-- Accordion Section 2: Portal Logins (Open on Tablet/Desktop, Collapsed with Down Arrow + Horizontal Pills on Mobile) -->
                 <div class="border-t border-navy-800/80 md:border-none pt-3 md:pt-0">
                     <button type="button" onclick="toggleFooterSection('footer-portals')" aria-expanded="false" aria-controls="footer-portals" class="w-full flex items-center justify-between md:cursor-default text-left py-1.5 md:py-0 md:mb-4 group">
                         <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider group-hover:text-gold-400 md:group-hover:text-white transition">Portal Logins</h4>
                         <i id="icon-footer-portals" class="fa-solid fa-chevron-down text-xs text-gold-400 md:hidden transition-transform duration-200"></i>
                     </button>
-                    <ul id="footer-portals" class="hidden md:block space-y-2.5 text-xs pt-2 md:pt-0 pb-2 md:pb-0">
-                        <li><button onclick="navigateTo('login', 'student')" class="hover:text-gold-400 transition">Student Portal Login</button></li>
-                        <li><button onclick="navigateTo('login', 'institution')" class="hover:text-gold-400 transition">Institution Management Login</button></li>
-                        <li><button onclick="navigateTo('login', 'staff')" class="hover:text-gold-400 transition">Staff & Faculty Login</button></li>
-                        <li><button onclick="navigateTo('login', 'admin')" class="hover:text-gold-400 transition">Admin Control Login</button></li>
-                        <li><button onclick="openProfileModal()" class="hover:text-gold-400 transition">Download Company Profile</button></li>
+                    <ul id="footer-portals" class="footer-accordion-body hidden md:block pt-2.5 md:pt-0 pb-2 md:pb-0 text-xs">
+                        <div class="flex flex-row flex-wrap md:flex-col gap-2 md:gap-2.5">
+                            <li><button onclick="navigateTo('login', 'student')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Student Login</button></li>
+                            <li><button onclick="navigateTo('login', 'institution')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Institution Login</button></li>
+                            <li><button onclick="navigateTo('login', 'staff')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Staff Login</button></li>
+                            <li><button onclick="navigateTo('login', 'admin')" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Admin Login</button></li>
+                            <li><button onclick="openProfileModal()" class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none hover:text-gold-400 transition">Company Profile</button></li>
+                        </div>
                     </ul>
                 </div>
 
-                <!-- Accordion Section 3: Get In Touch -->
+                <!-- Accordion Section 3: Get In Touch (Open on Tablet/Desktop, Collapsed with Down Arrow + Horizontal Layout on Mobile) -->
                 <div class="border-t border-b md:border-none border-navy-800/80 pt-3 pb-3 md:py-0">
                     <button type="button" onclick="toggleFooterSection('footer-contact')" aria-expanded="false" aria-controls="footer-contact" class="w-full flex items-center justify-between md:cursor-default text-left py-1.5 md:py-0 md:mb-4 group">
                         <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider group-hover:text-gold-400 md:group-hover:text-white transition">Get In Touch</h4>
                         <i id="icon-footer-contact" class="fa-solid fa-chevron-down text-xs text-gold-400 md:hidden transition-transform duration-200"></i>
                     </button>
-                    <div id="footer-contact" class="hidden md:block pt-2 md:pt-0 pb-1 md:pb-0">
-                        <p class="text-xs text-slate-400 leading-relaxed">
-                            Puthanathani, Malappuram District,<br>
-                            Kerala, India – 676552<br>
-                            Phone: +91 98765 43210<br>
-                            Email: info@maxmendfinishinghub.com
-                        </p>
+                    <div id="footer-contact" class="footer-accordion-body hidden md:block pt-2.5 md:pt-0 pb-1 md:pb-0 text-xs text-slate-400">
+                        <div class="flex flex-row flex-wrap md:flex-col gap-2 md:gap-1.5 leading-relaxed">
+                            <span class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none">Puthanathani, Malappuram – 676552</span>
+                            <span class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none">+91 98765 43210</span>
+                            <span class="px-2.5 py-1.5 md:p-0 rounded-lg bg-navy-900 md:bg-transparent border border-navy-800 md:border-none">info@maxmendfinishinghub.com</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1324,34 +1432,34 @@
     </footer>
     </div><!-- End .site-shell -->
 
-    <!-- Mobile Sticky Bottom App Navigation Bar (Thumb-Friendly) -->
-    <nav aria-label="Mobile Quick Navigation" class="sticky-bottom-nav lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,30,54,0.08)]">
-        <div class="grid grid-cols-5 h-16 px-1.5 py-1 gap-1">
-            <button onclick="navigateTo('home')" data-bottom-nav="home" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl bg-navy-900 text-gold-400 font-bold text-[10px] shadow-sm transition">
-                <i class="fa-solid fa-house text-base"></i>
+    <!-- Mobile Sticky Bottom App Navigation Bar (Solid Opaque Surface, Thumb-Friendly) -->
+    <nav aria-label="Mobile Quick Navigation" class="sticky-bottom-nav lg:hidden bg-white border-t-2 border-gold-500/75 shadow-[0_-6px_22px_rgba(15,30,54,0.12)]">
+        <div class="grid grid-cols-5 h-14 sm:h-16 px-1.5 py-1 gap-1">
+            <button onclick="navigateTo('home')" data-bottom-nav="home" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 rounded-xl bg-navy-900 text-gold-400 font-bold text-[10px] shadow-sm transition">
+                <i class="fa-solid fa-house text-sm sm:text-base"></i>
                 <span>Home</span>
             </button>
-            <button onclick="navigateTo('services')" data-bottom-nav="services" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
-                <i class="fa-solid fa-briefcase text-base"></i>
+            <button onclick="navigateTo('services')" data-bottom-nav="services" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 rounded-xl text-slate-600 hover:text-navy-900 font-medium text-[10px] transition">
+                <i class="fa-solid fa-briefcase text-sm sm:text-base"></i>
                 <span>Services</span>
             </button>
-            <button onclick="navigateTo('institute')" data-bottom-nav="institute" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
-                <i class="fa-solid fa-graduation-cap text-base"></i>
+            <button onclick="navigateTo('institute')" data-bottom-nav="institute" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 rounded-xl text-slate-600 hover:text-navy-900 font-medium text-[10px] transition">
+                <i class="fa-solid fa-graduation-cap text-sm sm:text-base"></i>
                 <span>Institute</span>
             </button>
-            <button onclick="navigateTo('login', 'student')" data-bottom-nav="login" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
-                <i class="fa-solid fa-right-to-bracket text-base"></i>
+            <button onclick="navigateTo('login', 'student')" data-bottom-nav="login" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 rounded-xl text-slate-600 hover:text-navy-900 font-medium text-[10px] transition">
+                <i class="fa-solid fa-right-to-bracket text-sm sm:text-base"></i>
                 <span>Login</span>
             </button>
-            <button onclick="navigateTo('contact')" data-bottom-nav="contact" class="bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition">
-                <i class="fa-solid fa-headset text-base"></i>
+            <button onclick="navigateTo('contact')" data-bottom-nav="contact" class="bottom-nav-link flex flex-col items-center justify-center gap-0.5 rounded-xl text-slate-600 hover:text-navy-900 font-medium text-[10px] transition">
+                <i class="fa-solid fa-headset text-sm sm:text-base"></i>
                 <span>Enquire</span>
             </button>
         </div>
     </nav>
 
     <!-- Floating WhatsApp Quick-Chat Button (Always stuck to viewport right-bottom corner on any device) -->
-    <a href="https://wa.me/919876543210?text=Hello%20Maxmend%20Finishing%20Hub,%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="sticky-whatsapp-btn whatsapp-pulse w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl shadow-emerald-950/30 ring-2 ring-white/80 flex items-center justify-center text-2xl sm:text-[26px] transition active:scale-95 hover:scale-105">
+    <a href="https://wa.me/919876543210?text=Hello%20Maxmend%20Finishing%20Hub,%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="background-color: #059669; color: #ffffff;" class="sticky-whatsapp-btn whatsapp-pulse w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-2xl shadow-emerald-950/30 ring-2 ring-white/90 flex items-center justify-center text-2xl sm:text-[26px] transition active:scale-95 hover:scale-105">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
@@ -1364,10 +1472,15 @@
     <!-- Company Profile Modal -->
     <div id="profile-modal" onclick="if(event.target===this) closeProfileModal()" class="hidden fixed inset-0 w-screen h-dvh z-[110] bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-md w-full my-auto p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 relative animate-view-enter">
-            <div class="flex items-start justify-between">
-                <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Corporate Brochure</span>
-                    <h3 class="font-display font-bold text-xl text-navy-900 mt-0.5">Maxmend Company Profile</h3>
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div id="profile-brand-emblem" class="w-20 h-11 rounded-xl emblem-light-gold-bg border-2 border-gold-500 flex items-center justify-center overflow-hidden shrink-0">
+                        <span class="font-display font-extrabold text-lg text-navy-900">M</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Corporate Brochure</span>
+                        <h3 class="font-display font-bold text-xl text-navy-900 mt-0.5">Maxmend Company Profile</h3>
+                    </div>
                 </div>
                 <button onclick="closeProfileModal()" class="p-2 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100">
                     <i class="fa-solid fa-xmark"></i>
@@ -1417,6 +1530,25 @@
                 <button onclick="closeAdminModal()" class="p-2 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+            </div>
+
+            <!-- Brand & Institution Emblem Configuration -->
+            <div class="space-y-2.5 p-4 rounded-2xl bg-alabaster border border-slate-200">
+                <div class="flex items-center justify-between">
+                    <label class="block text-xs font-bold text-navy-900">Brand & Primary Institution Emblem (Google Drive ID / URL)</label>
+                    <span class="text-[10px] font-bold text-gold-600 uppercase">Global Dynamic Variable</span>
+                </div>
+                <div class="grid sm:grid-cols-12 gap-2 items-center">
+                    <div id="cms-emblem-preview" class="sm:col-span-2 w-20 h-11 rounded-xl emblem-light-gold-bg border border-gold-500 flex items-center justify-center overflow-hidden mx-auto sm:mx-0">
+                        <span class="font-display font-extrabold text-lg text-navy-900">M</span>
+                    </div>
+                    <input type="text" id="cms-brand-emblem-id" placeholder="Paste Google Drive Emblem File ID or URL" class="sm:col-span-6 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white">
+                    <input type="text" id="cms-brand-name" placeholder="Institution Title (e.g., MAXMEND)" class="sm:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white">
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                    <span class="text-[11px] text-slate-500">Updates Header, Footer, Profile Modal & Institution Badges</span>
+                    <button type="button" onclick="saveBrandEmblemConfig()" class="px-4 py-2 rounded-xl bg-navy-900 text-gold-400 font-bold text-xs">Save Emblem</button>
+                </div>
             </div>
 
             <!-- Update Announcement -->
@@ -1503,9 +1635,17 @@
          * changing any UI code!
          */
         const MaxmendDB = {
-            STORAGE_KEY: 'maxmend_enterprise_db_v4',
+            STORAGE_KEY: 'maxmend_enterprise_db_v7',
 
             seedData: {
+                brandConfig: {
+                    name: "MAXMEND",
+                    tagline: "Finishing Hub",
+                    motto: "Mending Skills, Maximising Potential",
+                    monogram: "M",
+                    emblemId: "1xf9M6mcJQA7wPhkQPRO5gAfI8wYKmWuS",
+                    institutionId: "INST-001"
+                },
                 announcements: [
                     {
                         badge: "Admissions",
@@ -1530,10 +1670,10 @@
                     }
                 ],
                 institutions: [
-                    { id: "INST-001", name: "Maxmend Diploma Campus – Puthanathani", type: "Diploma Institute", location: "Puthanathani, Malappuram", active: true },
-                    { id: "INST-002", name: "Al-Falah International Public School", type: "School", location: "Kottakkal, Malappuram", active: true },
-                    { id: "INST-003", name: "Crescent Valley CBSE Academy", type: "School", location: "Tirur, Malappuram", active: true },
-                    { id: "INST-004", name: "Malabar Skill & Finishing Centre", type: "Finishing Academy", location: "Valanchery, Kerala", active: false }
+                    { id: "INST-001", name: "Maxmend Diploma Campus – Puthanathani", type: "Diploma Institute", location: "Puthanathani, Malappuram", emblemId: "1xf9M6mcJQA7wPhkQPRO5gAfI8wYKmWuS", active: true },
+                    { id: "INST-002", name: "Al-Falah International Public School", type: "School", location: "Kottakkal, Malappuram", emblemId: "", active: true },
+                    { id: "INST-003", name: "Crescent Valley CBSE Academy", type: "School", location: "Tirur, Malappuram", emblemId: "", active: true },
+                    { id: "INST-004", name: "Malabar Skill & Finishing Centre", type: "Finishing Academy", location: "Valanchery, Kerala", emblemId: "", active: false }
                 ],
                 users: [
                     { id: "MXM-ADM-001", pass: "admin123", role: "admin", subRole: "Super Admin", name: "Dr. Hameed K. (Managing Director)", instId: "INST-001", active: true },
@@ -1677,6 +1817,98 @@
         let activeInstId = 'INST-001';
         let activeTerm = 'ALL';
 
+        // In-App & Browser History Stack for Back / Forward Navigation & Breadcrumbs
+        const navHistory = [{ viewId: 'home', subOption: null }];
+        let navHistoryIndex = 0;
+
+        const viewBreadcrumbLabels = {
+            'home': 'Home',
+            'about': 'About Us',
+            'services': 'Our Services',
+            'approach': 'Our Approach',
+            'why-maxmend': 'Why Maxmend',
+            'institute': 'Our Institute',
+            'contact': 'Contact Us',
+            'login': 'Portal Login',
+            'dashboard': 'Dashboard'
+        };
+
+        const subOptionLabels = {
+            'institution': 'Institution Desk',
+            'student': 'Student Desk',
+            'staff': 'Staff Portal',
+            'admin': 'Admin Control'
+        };
+
+        function updateBreadcrumbAndHistoryUI() {
+            const backBtn = document.getElementById('history-back-btn');
+            const fwdBtn = document.getElementById('history-forward-btn');
+            const trailEl = document.getElementById('breadcrumb-trail');
+            const stepEl = document.getElementById('history-step-indicator');
+
+            if (backBtn) backBtn.disabled = navHistoryIndex <= 0;
+            if (fwdBtn) fwdBtn.disabled = navHistoryIndex >= navHistory.length - 1;
+            if (stepEl) stepEl.textContent = `History ${navHistoryIndex + 1} / ${navHistory.length}`;
+
+            if (!trailEl) return;
+            const current = navHistory[navHistoryIndex] || { viewId: 'home', subOption: null };
+            const currentLabel = viewBreadcrumbLabels[current.viewId] || current.viewId;
+
+            if (current.viewId === 'home') {
+                trailEl.innerHTML = `
+                    <span class="inline-flex items-center gap-1.5 font-bold text-navy-900">
+                        <i class="fa-solid fa-house text-gold-600 text-[11px]"></i>
+                        <span>Home</span>
+                    </span>
+                `;
+                return;
+            }
+
+            let trailHtml = `
+                <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-1 text-slate-500 hover:text-navy-900 font-semibold transition shrink-0">
+                    <i class="fa-solid fa-house text-gold-600 text-[10px]"></i>
+                    <span>Home</span>
+                </button>
+                <span class="text-slate-300 font-bold">/</span>
+            `;
+
+            if (current.subOption && subOptionLabels[current.subOption]) {
+                trailHtml += `
+                    <button type="button" onclick="navigateTo('${current.viewId}')" class="text-slate-600 hover:text-navy-900 font-semibold transition truncate">
+                        ${currentLabel}
+                    </button>
+                    <span class="text-slate-300 font-bold">/</span>
+                    <span class="font-bold text-navy-900 truncate">${subOptionLabels[current.subOption]}</span>
+                `;
+            } else {
+                trailHtml += `<span class="font-bold text-navy-900 truncate">${currentLabel}</span>`;
+            }
+
+            trailEl.innerHTML = trailHtml;
+        }
+
+        function goHistoryBack() {
+            if (navHistoryIndex <= 0) return;
+            navHistoryIndex--;
+            const target = navHistory[navHistoryIndex];
+            navigateTo(target.viewId, target.subOption, { fromHistory: true });
+        }
+
+        function goHistoryForward() {
+            if (navHistoryIndex >= navHistory.length - 1) return;
+            navHistoryIndex++;
+            const target = navHistory[navHistoryIndex];
+            navigateTo(target.viewId, target.subOption, { fromHistory: true });
+        }
+
+        window.addEventListener('popstate', (event) => {
+            if (event.state && typeof event.state.navHistoryIndex === 'number' && navHistory[event.state.navHistoryIndex]) {
+                navHistoryIndex = event.state.navHistoryIndex;
+                const target = navHistory[navHistoryIndex];
+                navigateTo(target.viewId, target.subOption, { fromHistory: true });
+            }
+        });
+
         const loginRoleConfigs = {
             student: {
                 badge: "Puthanathani Campus Portal",
@@ -1737,7 +1969,7 @@
         };
 
         // Navigation & View Routing
-        function navigateTo(viewId, subOption = null) {
+        function navigateTo(viewId, subOption = null, options = {}) {
             document.querySelectorAll('.page-view').forEach(sec => {
                 sec.classList.add('hidden');
                 sec.classList.remove('animate-view-enter');
@@ -1750,12 +1982,26 @@
                 setTimeout(() => target.classList.remove('animate-view-enter'), 500);
             }
 
+            // Record in Back/Forward History Stack unless navigating via Back/Forward controls
+            if (!options.fromHistory) {
+                const lastEntry = navHistory[navHistoryIndex];
+                if (!lastEntry || lastEntry.viewId !== viewId || lastEntry.subOption !== subOption) {
+                    navHistory.splice(navHistoryIndex + 1);
+                    navHistory.push({ viewId, subOption });
+                    navHistoryIndex = navHistory.length - 1;
+                    try {
+                        window.history.pushState({ navHistoryIndex }, '', `#${viewId}${subOption ? '-' + subOption : ''}`);
+                    } catch (e) { /* Ignore sandboxed history restrictions */ }
+                }
+            }
+            updateBreadcrumbAndHistoryUI();
+
             // Desktop nav highlight
             document.querySelectorAll('.nav-link').forEach(btn => {
                 const isMatch = btn.getAttribute('data-nav') === viewId;
                 btn.className = isMatch
-                    ? 'nav-link px-3 py-2 rounded-lg text-sm font-bold text-gold-400 bg-navy-900 shadow-sm transition flex items-center gap-1.5'
-                    : 'nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center gap-1.5';
+                    ? 'nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-bold text-gold-400 bg-navy-900 shadow-sm transition flex items-center gap-1.5'
+                    : 'nav-link whitespace-nowrap px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium text-slate-600 hover:text-navy-900 hover:bg-slate-50 transition flex items-center gap-1.5';
             });
 
             // Mobile drawer nav highlight
@@ -1768,19 +2014,17 @@
 
             // Mobile bottom bar highlight
             document.querySelectorAll('.bottom-nav-link').forEach(btn => {
-                const isMatch = btn.getAttribute('data-bottom-nav') === viewId;
+                const isMatch = btn.getAttribute('data-bottom-nav') === viewId || (viewId === 'dashboard' && btn.getAttribute('data-bottom-nav') === 'login');
                 btn.className = isMatch
-                    ? 'bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl bg-navy-900 text-gold-400 font-bold text-[10px] shadow-sm transition'
-                    : 'bottom-nav-link flex flex-col items-center justify-center gap-1 rounded-xl text-slate-500 hover:text-navy-900 font-medium text-[10px] transition';
+                    ? 'bottom-nav-link flex flex-col items-center justify-center gap-0.5 rounded-xl bg-navy-900 text-gold-400 font-bold text-[10px] shadow-sm transition'
+                    : 'bottom-nav-link flex flex-col items-center justify-center gap-0.5 rounded-xl text-slate-600 hover:text-navy-900 font-medium text-[10px] transition';
             });
 
-            // Mobile bottom bar highlight
-            document.querySelectorAll('.bottom-nav-link').forEach(btn => {
-                const isMatch = btn.getAttribute('data-bottom-nav') === viewId;
-                btn.className = isMatch
-                    ? 'bottom-nav-link flex flex-col items-center justify-center gap-1 text-navy-900 font-bold text-[10px]'
-                    : 'bottom-nav-link flex flex-col items-center justify-center gap-1 text-slate-500 font-medium text-[10px]';
-            });
+            // Sync Login/Portal label when signed in
+            const headerLoginLabel = document.getElementById('header-login-label');
+            if (headerLoginLabel) {
+                headerLoginLabel.textContent = currentUser ? 'Portal' : 'Login';
+            }
 
             if (viewId === 'contact' && subOption) {
                 switchEnquiryTab(subOption);
@@ -1794,6 +2038,7 @@
         }
 
         function toggleMobileMenu() {
+            closeMobileLoginDropdown();
             const menu = document.getElementById('mobile-menu');
             const icon = document.getElementById('mobile-menu-icon');
             if (!menu) return;
@@ -1803,113 +2048,158 @@
             }
         }
 
+        function toggleMobileLoginDropdown(e) {
+            if (e) e.stopPropagation();
+            const dropdown = document.getElementById('mobile-login-dropdown');
+            const trigger = document.getElementById('mobile-login-trigger');
+            if (!dropdown) return;
+            const isHidden = dropdown.classList.toggle('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        function closeMobileLoginDropdown() {
+            const dropdown = document.getElementById('mobile-login-dropdown');
+            const trigger = document.getElementById('mobile-login-trigger');
+            if (dropdown && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('mobile-login-dropdown');
+            const trigger = document.getElementById('mobile-login-trigger');
+            if (dropdown && !dropdown.contains(e.target) && trigger && !trigger.contains(e.target)) {
+                closeMobileLoginDropdown();
+            }
+        });
+
+        // Mobile Footer Accordion Toggle
         function toggleFooterSection(sectionId) {
             if (window.innerWidth >= 768) return;
             const content = document.getElementById(sectionId);
             const icon = document.getElementById(`icon-${sectionId}`);
             if (!content) return;
             const isHidden = content.classList.toggle('hidden');
-            const trigger = content.previousElementSibling;
-            if (trigger) trigger.setAttribute('aria-expanded', String(!isHidden));
+            const btn = content.previousElementSibling;
+            if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
             if (icon) icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
         }
 
+        // Toast Helper
+        let toastTimer = null;
         function showToast(msg) {
             const box = document.getElementById('toast-box');
-            const text = document.getElementById('toast-message');
-            if (!box || !text) return;
-            text.textContent = msg;
+            const textEl = document.getElementById('toast-message');
+            if (!box || !textEl) return;
+            textEl.textContent = msg;
             box.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
         }
 
+        // Persist Data & Refresh UI
         function saveData() {
             MaxmendDB.commit(siteData);
             renderDynamicSections();
         }
 
-        // Enquiry Tabs & Submissions
+        // Profile Modal & Download Handlers
+        function openProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            if (modal) modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profile-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function downloadCompanyProfile() {
+            const content = [
+                "MAXMEND FINISHING HUB - OFFICIAL COMPANY PROFILE",
+                "Tagline: Beyond Consultancy. Towards Complete Educational Transformation.",
+                "Location: Puthanathani, Malappuram District, Kerala - 676552",
+                "Phone: +91 98765 43210 | Email: info@maxmendfinishinghub.com",
+                "",
+                "CORE PILLARS:",
+                "1. School Management & Operations",
+                "2. Educational Consultancy & Strategic Audits",
+                "3. School Systems, HR & Staff Monitoring Architecture",
+                "4. Teacher Training & Pedagogical Development",
+                "5. Academic Monitoring & Student Remedial Plans",
+                "6. Post-Grade 12 Professional Diploma Institute (Puthanathani)"
+            ].join("\n");
+
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Maxmend_Finishing_Hub_Profile.txt";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            closeProfileModal();
+            showToast("Maxmend Company Profile downloaded!");
+        }
+
+        // Dual Enquiry Form Switcher & Handlers
         function switchEnquiryTab(tab) {
             const isInst = tab === 'institution';
-            const formInst = document.getElementById('form-institution');
-            const formStu = document.getElementById('form-student');
             const tabInst = document.getElementById('tab-institution');
             const tabStu = document.getElementById('tab-student');
-            if (!formInst || !formStu) return;
+            const formInst = document.getElementById('form-institution');
+            const formStu = document.getElementById('form-student');
 
-            formInst.classList.toggle('hidden', !isInst);
-            formStu.classList.toggle('hidden', isInst);
-
-            tabInst.className = isInst
-                ? 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow transition flex items-center justify-center gap-2'
-                : 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition flex items-center justify-center gap-2';
-
-            tabStu.className = !isInst
-                ? 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 shadow transition flex items-center justify-center gap-2'
-                : 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition flex items-center justify-center gap-2';
+            if (tabInst && tabStu) {
+                tabInst.className = isInst
+                    ? 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow transition flex items-center justify-center gap-2'
+                    : 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition flex items-center justify-center gap-2';
+                tabStu.className = !isInst
+                    ? 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow transition flex items-center justify-center gap-2'
+                    : 'py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition flex items-center justify-center gap-2';
+            }
+            if (formInst) formInst.classList.toggle('hidden', !isInst);
+            if (formStu) formStu.classList.toggle('hidden', isInst);
         }
 
         function handleFormSubmit(e, type) {
             e.preventDefault();
             if (type === 'institution') {
-                const name = document.getElementById('inst-name').value;
-                const school = document.getElementById('inst-school').value;
-                const service = document.getElementById('inst-service').value;
-                MaxmendDB.createEnquiry({ type: 'institution', name, org: school, detail: service });
-                showToast(`Thank you, ${name}! Our Institutional Desk will contact ${school} shortly.`);
+                const name = document.getElementById('inst-name')?.value.trim() || 'School Leader';
+                const org = document.getElementById('inst-school')?.value.trim() || 'Partner Institution';
+                const detail = document.getElementById('inst-service')?.value || 'Institutional Consultation';
+                MaxmendDB.createEnquiry({ type: 'institution', name, org, detail });
             } else {
-                const name = document.getElementById('stu-name').value;
-                const course = document.getElementById('stu-course').value;
-                MaxmendDB.createEnquiry({ type: 'student', name, org: 'Grade 12+ Applicant', detail: course });
-                showToast(`Application received for ${name}! Our Puthanathani Admissions Desk will call you.`);
+                const name = document.getElementById('stu-name')?.value.trim() || 'Student Applicant';
+                const detail = document.getElementById('stu-course')?.value || 'Diploma Programme';
+                MaxmendDB.createEnquiry({ type: 'student', name, org: 'Grade 12+ Applicant', detail });
             }
             e.target.reset();
+            showToast("Thank you! Your enquiry has been recorded. Our desk will reach out shortly.");
         }
 
         function sendWhatsAppEnquiry(type) {
             const phone = "919876543210";
-            const msg = type === 'institution'
-                ? "Hello Maxmend Finishing Hub, I would like to enquire about School Management & Consultancy services for our institution."
-                : "Hello Maxmend Institute (Puthanathani), I would like details about Post-Grade 12 Diploma admissions.";
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+            const text = type === 'institution'
+                ? "Hello Maxmend Finishing Hub, I would like to enquire about School Management & Institutional Consultancy services."
+                : "Hello Maxmend Institute (Puthanathani), I would like to enquire about Post-Grade 12 Diploma admissions.";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
         }
 
-        // Profile Modal
-        function openProfileModal() {
-            const modal = document.getElementById('profile-modal');
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeProfileModal() {
-            const modal = document.getElementById('profile-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-        function downloadCompanyProfile() {
-            const content = `MAXMEND FINISHING HUB\n"Beyond Consultancy. Towards Complete Educational Transformation."\n\n1. School Management & Operations\n2. Educational Consultancy\n3. School Systems Development\n4. Teacher Training & Development\n5. Academic Monitoring & Student Development\n6. Professional Diploma Education (Puthanathani, Malappuram)\n\nContact: +91 98765 43210 | info@maxmendfinishinghub.com`;
-            const blob = new Blob([content], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Maxmend-Finishing-Hub-Profile.txt';
-            a.click();
-            URL.revokeObjectURL(url);
-            closeProfileModal();
-            showToast("Company Profile downloaded!");
-        }
-
-        // Unified Login Role Switcher & Auth
+        // Portal Role Switcher
         function switchLoginRole(role) {
-            currentLoginRole = loginRoleConfigs[role] ? role : 'student';
-            const cfg = loginRoleConfigs[currentLoginRole];
+            if (!loginRoleConfigs[role]) return;
+            currentLoginRole = role;
+            const cfg = loginRoleConfigs[role];
 
             ['student', 'institution', 'staff', 'admin'].forEach(r => {
                 const btn = document.getElementById(`login-role-${r}`);
                 if (!btn) return;
-                btn.className = r === currentLoginRole
+                btn.className = r === role
                     ? 'py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-navy-900 text-white shadow transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5'
                     : 'py-3 px-1.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-navy-900 transition flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5';
             });
@@ -2086,22 +2376,27 @@
             } else if (currentErpTab === 'institutions') {
                 body.innerHTML = `
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-5">
-                        <h3 class="font-display font-bold text-lg text-navy-900">Manage Institutions & Types (CRUD)</h3>
-                        <div class="grid sm:grid-cols-4 gap-2.5">
+                        <h3 class="font-display font-bold text-lg text-navy-900">Manage Institutions & Emblems (CRUD)</h3>
+                        <div class="grid sm:grid-cols-5 gap-2.5">
                             <input id="new-inst-name" type="text" placeholder="Institution Name" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs">
                             <select id="new-inst-type" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white">
                                 <option>School</option><option>Diploma Institute</option><option>Finishing Academy</option><option>Partner Trust</option>
                             </select>
                             <input id="new-inst-loc" type="text" placeholder="Location (e.g., Malappuram)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs">
+                            <input id="new-inst-emblem" type="text" placeholder="Emblem Drive ID (Optional)" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs">
                             <button onclick="erpAddInstitution()" class="py-2.5 px-4 rounded-xl bg-navy-900 text-white font-bold text-xs">+ Add Institution</button>
                         </div>
                         <div class="space-y-2 text-xs">
                             ${siteData.institutions.map(inst => `
                                 <div class="p-3.5 rounded-xl bg-alabaster border border-slate-200 flex items-center justify-between gap-2">
-                                    <div>
-                                        <strong class="text-navy-900">${inst.name}</strong> <span class="text-slate-500">• ${inst.type} (${inst.location})</span>
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        ${renderEmblemBadgeHtml(inst.emblemId || siteData.brandConfig?.emblemId, inst.name.charAt(0), 'w-16 h-9 rounded-lg')}
+                                        <div class="min-w-0">
+                                            <strong class="text-navy-900 block truncate">${inst.name}</strong>
+                                            <span class="text-slate-500">${inst.type} (${inst.location})</span>
+                                        </div>
                                     </div>
-                                    <div class="flex items-center gap-2">
+                                    <div class="flex items-center gap-2 shrink-0">
                                         <button onclick="erpToggleInst('${inst.id}')" class="px-2.5 py-1 rounded-lg font-bold ${inst.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">${inst.active ? 'Active' : 'Inactive'}</button>
                                         <button onclick="erpDeleteInst('${inst.id}')" class="text-red-600 hover:underline px-1"><i class="fa-solid fa-trash"></i></button>
                                     </div>
@@ -2253,8 +2548,9 @@
             const name = document.getElementById('new-inst-name').value.trim();
             const type = document.getElementById('new-inst-type').value;
             const location = document.getElementById('new-inst-loc').value.trim() || 'Kerala';
+            const emblemId = document.getElementById('new-inst-emblem')?.value.trim() || '';
             if (!name) return showToast("Enter institution name.");
-            siteData.institutions.push({ id: 'INST-' + Math.floor(100 + Math.random() * 900), name, type, location, active: true });
+            siteData.institutions.push({ id: 'INST-' + Math.floor(100 + Math.random() * 900), name, type, location, emblemId, active: true });
             saveData(); syncErpContextControls(); renderErpBody(); showToast("Institution added.");
         }
         function erpToggleInst(id) {
@@ -2369,8 +2665,79 @@
             const modal = document.getElementById('admin-modal');
             if (modal) modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
+            const cfg = getBrandConfig();
+            const emblemInput = document.getElementById('cms-brand-emblem-id');
+            const nameInput = document.getElementById('cms-brand-name');
+            if (emblemInput) emblemInput.value = cfg.emblemId || '';
+            if (nameInput) nameInput.value = cfg.name || 'MAXMEND';
+            renderBrandEmblems();
             renderCmsAnnouncementsList();
             renderCmsGalleryList();
+        }
+
+        function getBrandConfig() {
+            const primaryInst = (siteData.institutions || []).find(i => i.id === (siteData.brandConfig?.institutionId || 'INST-001'));
+            return {
+                name: siteData.brandConfig?.name || "MAXMEND",
+                tagline: siteData.brandConfig?.tagline || "Finishing Hub",
+                monogram: siteData.brandConfig?.monogram || "M",
+                emblemId: siteData.brandConfig?.emblemId || primaryInst?.emblemId || "",
+                institutionId: siteData.brandConfig?.institutionId || "INST-001"
+            };
+        }
+
+        function renderEmblemBadgeHtml(emblemId, fallbackMonogram = 'M', sizeClasses = 'w-10 h-10 rounded-xl') {
+            const resolvedUrl = resolveGoogleDriveImageUrl(emblemId);
+            const fallbackSpan = `<span class="font-display font-extrabold text-lg text-navy-900 tracking-tighter">${fallbackMonogram}</span>`;
+            if (!resolvedUrl) {
+                return `<div class="${sizeClasses} emblem-light-gold-bg border border-gold-500 flex items-center justify-center overflow-hidden shrink-0">${fallbackSpan}</div>`;
+            }
+            return `
+                <div class="${sizeClasses} emblem-light-gold-bg border border-gold-500 flex items-center justify-center overflow-hidden shrink-0">
+                    <img src="${resolvedUrl}" alt="Institution Emblem" class="w-full h-full object-contain p-0.5" onerror="this.outerHTML='<span class=\\'font-display font-extrabold text-lg text-navy-900 tracking-tighter\\'>${fallbackMonogram}</span>'">
+                </div>
+            `;
+        }
+
+        function applyEmblemToSlot(slotId, emblemId, monogram, textSizeClass = 'text-lg sm:text-xl') {
+            const el = document.getElementById(slotId);
+            if (!el) return;
+            const resolvedUrl = resolveGoogleDriveImageUrl(emblemId);
+            if (resolvedUrl) {
+                el.innerHTML = `<img src="${resolvedUrl}" alt="Institution Emblem" class="w-full h-full object-contain p-0.5" onerror="this.outerHTML='<span class=\\'font-display font-extrabold ${textSizeClass} text-navy-900 tracking-tighter\\'>${monogram}</span>'">`;
+            } else {
+                el.innerHTML = `<span class="font-display font-extrabold ${textSizeClass} text-navy-900 tracking-tighter">${monogram}</span>`;
+            }
+        }
+
+        function renderBrandEmblems() {
+            const cfg = getBrandConfig();
+            ['header-brand-emblem', 'footer-brand-emblem', 'profile-brand-emblem', 'login-brand-emblem', 'cms-emblem-preview'].forEach(slot => {
+                applyEmblemToSlot(slot, cfg.emblemId, cfg.monogram);
+            });
+            const hName = document.getElementById('header-brand-name');
+            const fName = document.getElementById('footer-brand-name');
+            const hTag = document.getElementById('header-brand-tagline');
+            const fTag = document.getElementById('footer-brand-tagline');
+            if (hName) hName.textContent = cfg.name;
+            if (fName) fName.textContent = cfg.name;
+            if (hTag) hTag.textContent = cfg.tagline;
+            if (fTag) fTag.textContent = cfg.tagline;
+        }
+
+        function saveBrandEmblemConfig() {
+            const emblemVal = document.getElementById('cms-brand-emblem-id')?.value.trim() || '';
+            const nameVal = document.getElementById('cms-brand-name')?.value.trim() || 'MAXMEND';
+            if (!siteData.brandConfig) siteData.brandConfig = { ...MaxmendDB.seedData.brandConfig };
+            siteData.brandConfig.emblemId = emblemVal;
+            siteData.brandConfig.name = nameVal;
+            siteData.brandConfig.monogram = nameVal.charAt(0).toUpperCase() || 'M';
+
+            const primaryInst = siteData.institutions.find(i => i.id === siteData.brandConfig.institutionId);
+            if (primaryInst) primaryInst.emblemId = emblemVal;
+
+            saveData();
+            showToast("Institution Emblem & Brand updated across all views!");
         }
 
         function closeAdminModal() {
@@ -2740,6 +3107,9 @@
 
         // Render Dynamic Sections (Announcement, Courses, Testimonials, Gallery)
         function renderDynamicSections() {
+            // 0. Dynamic Institution Emblem & Brand Identity
+            renderBrandEmblems();
+
             // 1. Dual Rotating Announcements + Expanded List
             displayAnnouncementAt(currentAnnouncementIdx, false);
             renderAllAnnouncementsPanel();
@@ -2803,6 +3173,10 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            try {
+                window.history.replaceState({ navHistoryIndex: 0 }, '', '#home');
+            } catch (e) {}
+            updateBreadcrumbAndHistoryUI();
             renderDynamicSections();
             switchLoginRole('student');
             triggerScrollReveal();
