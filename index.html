@@ -88,12 +88,32 @@
             #announcement-bar { display: none !important; }
         }
 
-        /* Device-Adaptive Root Typography: Compact 12px-13.5px on mobile phones, scaling smoothly up to 16px on desktop */
+        /* Industry-Standard Mobile-First Root Typography (16px base prevents iOS input zoom & ensures crisp mobile legibility) */
         html {
-            font-size: clamp(10.5px, 3.45vw, 12px);
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
         }
-        /* Mobile Space Management & Compact Padding Overrides (< 640px) */
+        /* Mobile Typography & Space Management (< 640px) */
         @media (max-width: 639px) {
+            /* Ensure comfortable 14px-15px mobile body reading size & 12px minimum captions */
+            #app-content p.text-xs {
+                font-size: 0.875rem !important; /* 14px */
+                line-height: 1.55 !important;
+            }
+            #app-content li.text-xs,
+            #app-content .text-xs > li {
+                font-size: 0.875rem !important; /* 14px */
+                line-height: 1.5 !important;
+            }
+            #app-content .text-\[10px\],
+            #app-content .text-\[11px\] {
+                font-size: 0.75rem !important; /* 12px minimum readable badge/label */
+            }
+            #app-content input,
+            #app-content select,
+            #app-content textarea {
+                font-size: 1rem !important; /* 16px prevents mobile Safari auto-zoom on focus */
+            }
             .site-shell {
                 border-width: 0;
             }
@@ -114,10 +134,10 @@
                 padding-bottom: 1.75rem !important;
             }
             #app-content .p-6 {
-                padding: 1.05rem !important;
+                padding: 1.1rem !important;
             }
             #app-content .p-7 {
-                padding: 1.15rem !important;
+                padding: 1.2rem !important;
             }
             #app-content .space-y-14 > :not([hidden]) ~ :not([hidden]) {
                 margin-top: 2.25rem !important;
@@ -503,11 +523,11 @@
                             <span>Four Departments. One Mission.</span>
                         </div>
 
-                        <h1 class="font-display font-extrabold text-[26px] sm:text-5xl lg:text-[54px] leading-[1.18] tracking-tight">
+                        <h1 class="font-display font-extrabold text-[28px] sm:text-5xl lg:text-[54px] leading-[1.18] tracking-tight">
                             Mending Skills, <span class="text-gold-400 block sm:inline">Maximising Potential.</span>
                         </h1>
 
-                        <p class="text-slate-200 text-xs sm:text-base lg:text-lg leading-relaxed max-w-3xl mx-auto">
+                        <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl mx-auto">
                             Maxmend Finishing Hub is an education hub with four departments: a <strong class="text-white">Language Academy</strong>, an <strong class="text-white">Educational Consultancy</strong>, a <strong class="text-white">Skill Development &amp; Placement Institute</strong>, and a <strong class="text-white">Training and Recruitment Center</strong>. Together, we help learners build skills, help professionals build careers and help institutions build better schools.
                         </p>
 
@@ -517,22 +537,22 @@
 
                         <!-- Mobile-Friendly Primary & Secondary CTAs -->
                         <div class="pt-1.5 sm:pt-2 grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2.5 sm:gap-4 max-w-xl sm:max-w-none mx-auto">
-                            <button onclick="navigateTo('departments')" class="col-span-2 sm:w-auto px-5 py-3 sm:px-7 sm:py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow-lg shadow-gold-500/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                            <button onclick="navigateTo('departments')" class="col-span-2 sm:w-auto px-5 py-3.5 sm:px-7 sm:py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-shapes"></i>
                                 <span>Explore Our Departments</span>
                             </button>
-                            <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-3.5 py-2.5 sm:px-7 sm:py-4 rounded-xl bg-royal hover:bg-navy-700 text-white border border-cyan-500/40 font-semibold text-[11px] sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5 sm:gap-2">
+                            <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-3.5 py-3 sm:px-7 sm:py-4 rounded-xl bg-royal hover:bg-navy-700 text-white border border-cyan-500/40 font-semibold text-xs sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5 sm:gap-2">
                                 <i class="fa-solid fa-paper-plane text-gold-400"></i>
                                 <span>Enquire Now</span>
                             </button>
-                            <button onclick="openProfileModal()" class="w-full sm:w-auto px-3.5 py-2.5 sm:px-5 sm:py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-[11px] sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5 sm:gap-2">
+                            <button onclick="openProfileModal()" class="w-full sm:w-auto px-3.5 py-3 sm:px-5 sm:py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-xs sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5 sm:gap-2">
                                 <i class="fa-solid fa-file-pdf text-gold-400"></i>
                                 <span>Company Profile</span>
                             </button>
                         </div>
 
                         <!-- Location & Core Motto Strip -->
-                        <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-1 sm:gap-5 text-[10px] sm:text-xs text-slate-300">
+                        <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-1 sm:gap-5 text-xs text-slate-300">
                             <span class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-cyan-400"></i> Puthanathani, Malappuram, Kerala</span>
                             <span class="hidden sm:inline text-slate-600">•</span>
                             <span class="text-gold-300 font-semibold">Beyond Consultancy. Towards Complete Educational Transformation.</span>
@@ -547,7 +567,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">10–15 Years Experience</p>
-                                <p class="text-[11px] sm:text-sm text-slate-200 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">Institutional management, academic coordination, teacher development &amp; operations.</p>
+                                <p class="text-xs sm:text-sm text-slate-200 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">Institutional management, academic coordination, teacher development &amp; operations.</p>
                             </div>
                         </div>
 
@@ -557,7 +577,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-[10px] uppercase tracking-widest text-cyan-400 font-bold">Placement Assurance</p>
-                                <p class="text-[11px] sm:text-sm text-slate-200 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">Post-Grade 12 &amp; graduate diploma programmes backed by real career placement support.</p>
+                                <p class="text-xs sm:text-sm text-slate-200 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">Post-Grade 12 &amp; graduate diploma programmes backed by real career placement support.</p>
                             </div>
                         </div>
 
@@ -567,7 +587,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Complete Transformation</p>
-                                <p class="text-[11px] sm:text-sm text-slate-200 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">Language training, school systems SOPs, teacher upskilling &amp; faculty recruitment.</p>
+                                <p class="text-xs sm:text-sm text-slate-200 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">Language training, school systems SOPs, teacher upskilling &amp; faculty recruitment.</p>
                             </div>
                         </div>
                     </div>
@@ -579,8 +599,8 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 gap-4">
                     <div>
                         <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-royal">Four Services. One Mission.</span>
-                        <h2 class="font-display font-extrabold text-xl sm:text-4xl text-navy-900 mt-1.5">Four Departments. One Mission.</h2>
-                        <p class="text-slate-600 mt-2 text-xs sm:text-base max-w-2xl">Whether you are a student, a teacher or a school owner, there is a Maxmend department built for you.</p>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 mt-1.5">Four Departments. One Mission.</h2>
+                        <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">Whether you are a student, a teacher or a school owner, there is a Maxmend department built for you.</p>
                     </div>
                 </div>
 
@@ -851,21 +871,21 @@
             <!-- Final Call to Action -->
             <div class="bg-navy-900 text-white py-10 sm:py-16 border-t border-navy-800">
                 <div class="w-full max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-14 text-center max-w-3xl space-y-4 sm:space-y-5">
-                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Four Departments. One Mission.</span>
-                    <h2 class="font-display font-extrabold text-xl sm:text-4xl leading-snug">Your Potential Is Our Purpose. Let's Build It Together.</h2>
-                    <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Four Departments. One Mission.</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-snug">Your Potential Is Our Purpose. Let's Build It Together.</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
                         Whether you are looking for a career, a skill, a better teaching team or a stronger school, Maxmend Finishing Hub is ready to work with you.
                     </p>
                     <div class="pt-1.5 sm:pt-2 grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-2.5 sm:gap-3 max-w-md sm:max-w-none mx-auto">
-                        <button onclick="navigateTo('contact', 'Diploma Admission')" class="col-span-2 sm:w-auto px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow-lg shadow-gold-500/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                        <button onclick="navigateTo('contact', 'Diploma Admission')" class="col-span-2 sm:w-auto px-5 py-3.5 sm:px-6 sm:py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-graduation-cap"></i>
                             <span>Enquire for Admission</span>
                         </button>
-                        <button onclick="navigateTo('contact', 'Institutional Partnership')" class="w-full sm:w-auto px-3.5 py-2.5 sm:px-6 sm:py-3.5 rounded-xl bg-royal hover:bg-navy-700 text-white font-bold text-[11px] sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                        <button onclick="navigateTo('contact', 'Institutional Partnership')" class="w-full sm:w-auto px-3.5 py-3 sm:px-6 sm:py-3.5 rounded-xl bg-royal hover:bg-navy-700 text-white font-bold text-xs sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-handshake text-gold-400"></i>
                             <span>Partner With Maxmend</span>
                         </button>
-                        <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-3.5 py-2.5 sm:px-6 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-[11px] sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                        <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-3.5 py-3 sm:px-6 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-headset text-cyan-400"></i>
                             <span>Contact Our Team</span>
                         </button>
@@ -2456,8 +2476,8 @@
                 <label class="block text-xs font-bold text-navy-900">Announcements & Notifications (Shows 2 at a Time + Expand All)</label>
                 <div class="grid sm:grid-cols-12 gap-2">
                     <input type="text" id="cms-announcement-input" placeholder="Enter new announcement notice..." class="sm:col-span-6 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm">
-                    <input type="text" id="cms-announcement-cta" placeholder="Action Label (e.g., Apply Now)" class="sm:col-span-3 px-3 py-2.5 rounded-xl border border-slate-300 text-xs">
-                    <select id="cms-announcement-target" class="sm:col-span-3 px-3 py-2.5 rounded-xl border border-slate-300 text-xs bg-white">
+                    <input type="text" id="cms-announcement-cta" placeholder="Action Label (e.g., Apply Now)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                    <select id="cms-announcement-target" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white">
                         <option value="institute">Our Institute</option>
                         <option value="contact:institution">Partner Desk</option>
                         <option value="contact:student">Student Desk</option>
