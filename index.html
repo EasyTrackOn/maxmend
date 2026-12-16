@@ -1924,16 +1924,16 @@
             <!-- Practical Training, Certification & Placement Terms (Checklist Item 6) -->
             <div class="grid sm:grid-cols-3 gap-2 text-[11px]">
                 <div class="p-2.5 rounded-xl bg-alabaster border border-slate-200">
-                    <span class="font-extrabold text-royal uppercase block">Practical Training</span>
-                    <span class="text-slate-600">Live tools, case labs &amp; mock workplace tasks</span>
+                    <span class="font-extrabold text-royal uppercase block">Fee &amp; Intake</span>
+                    <span id="modal-course-fee-intake" class="text-slate-600">2026–27 Batch Open • Contact Admissions</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-alabaster border border-slate-200">
                     <span class="font-extrabold text-gold-600 uppercase block">Certification</span>
-                    <span class="text-slate-600">Maxmend Finishing Hub Diploma Certificate</span>
+                    <span id="modal-course-cert" class="text-slate-600">Maxmend Finishing Hub Diploma Certificate</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
                     <span class="font-extrabold text-emerald-700 uppercase block">Placement Terms</span>
-                    <span class="text-slate-600">Assured placement support on assessment completion</span>
+                    <span id="modal-course-placement" class="text-slate-600">Assured placement support on assessment completion</span>
                 </div>
             </div>
 
@@ -2395,7 +2395,11 @@
                             deliveryMode: c.delivery_mode || 'Offline',
                             batchTimings: c.batch_timings || 'Mon–Fri • 9:30 AM – 1:30 PM',
                             duration: c.duration || '1 Year',
+                            courseFee: c.course_fee || 'Contact Admissions',
+                            intakeDate: c.intake_date || '2026–27 Admissions Open',
                             eligibility: c.eligibility || 'Grade 12 (+2) Pass or Graduates',
+                            certificationDetails: c.certification_details || 'Maxmend Finishing Hub Diploma Certificate',
+                            placementTerms: c.placement_terms || 'Assured placement support upon assessment completion',
                             desc: c.description || '',
                             careers: c.careers || '',
                             syllabusHighlights: Array.isArray(c.syllabus_highlights) ? c.syllabus_highlights : []
@@ -2799,6 +2803,12 @@
             document.getElementById('modal-course-duration').textContent = c.duration || '1 Year';
             document.getElementById('modal-course-eligibility').textContent = c.eligibility || 'Grade 12 (+2) Pass or Graduates';
             document.getElementById('modal-course-timings').textContent = c.batchTimings || 'Mon–Fri • 9:30 AM – 1:30 PM';
+            const feeIntakeEl = document.getElementById('modal-course-fee-intake');
+            const certEl = document.getElementById('modal-course-cert');
+            const placementEl = document.getElementById('modal-course-placement');
+            if (feeIntakeEl) feeIntakeEl.textContent = `${c.intakeDate || '2026–27 Open'} • ${c.courseFee || 'Contact Admissions'}`;
+            if (certEl) certEl.textContent = c.certificationDetails || 'Maxmend Finishing Hub Diploma Certificate';
+            if (placementEl) placementEl.textContent = c.placementTerms || 'Assured placement support upon assessment completion';
             document.getElementById('modal-course-desc').textContent = c.desc || '';
             document.getElementById('modal-course-careers').textContent = c.careers ? `Career Outcomes: ${c.careers}` : '';
 
